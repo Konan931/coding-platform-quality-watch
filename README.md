@@ -73,7 +73,8 @@ Then open <http://localhost:8080>.
 ## Repository map
 
 ```text
-docs/        Philosophy, methodology, architecture
+docs/        Philosophy, methodology, architecture, assessment criteria
+data/        Criteria and persona registry (stable IDs)
 platforms/   Platform profiles and platform-specific notes
 reports/     Machine-readable findings and examples
 schemas/     Data contracts

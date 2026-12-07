@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitalwelfareproductions.example/schemas/platform-profile.schema.json",
+  "title": "Coding Platform Quality Watch Platform Profile",
+  "description": "Per-criterion assessment of one platform; no aggregate score. Criterion keys must match data/criteria.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "website",
+    "lastReviewed",
+    "assessments"
+  ],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "minLength": 1
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "focus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastReviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "rating",
+          "confidence",
+          "summary",
+          "evidence",
+          "lastReviewed",
+          "staleness"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "pedagogy",
+              "autograder",
+              "feedback",
+              "currency",
+              "accuracy",
+              "runtime",
+              "transfer",
+              "curriculum",
+              "pricing",
+              "accessibility",
+              "reliability",
+              "localization",
+              "engagement",
+              "privacy",
+              "support",
+              "credentials",
+              "lab-realism",
+              "lab-infrastructure",
+              "ethics-legal",
+              "blue-red-balance",
+              "security-tooling",
+              "challenge-design"
+            ]
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "strong",
+              "adequate",
+              "weak",
+              "insufficient-evidence",
+              "not-applicable"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "reproduced",
+              "confirmed",
+              "ambiguous",
+              "environment-specific"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weaknesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "description": "Finding IDs (e.g. SL-JS-0001) or dated source URLs. Required unless rating is insufficient-evidence or not-applicable.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "lastReviewed": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidenceRationale": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the evidence suffices when it deviates from the tier default, or when evidence is scarce."
+          },
+          "staleness": {
+            "type": "string",
+            "enum": [
+              "current",
+              "review-due",
+              "outdated"
+            ]
+          },
+          "stalenessReason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Trigger that made the assessment review-due or outdated (platform change, ecosystem change, counterevidence, fix or regression)."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "rating": {
+                  "enum": [
+                    "strong",
+                    "adequate",
+                    "weak"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "staleness": {
+                  "enum": [
+                    "review-due",
+                    "outdated"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "stalenessReason"
+              ],
+              "properties": {
+                "stalenessReason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

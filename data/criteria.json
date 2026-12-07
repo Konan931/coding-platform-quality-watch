@@ -1,0 +1,412 @@
+{
+  "version": "0.3.0",
+  "note": "Source of truth for criterion and persona IDs. IDs and keys are immutable; see docs/CRITERIA.md#criterion-id-stability. Persona set, relevance and tiers are proposals pending HITL refinement.",
+  "personas": [
+    {
+      "id": "P1",
+      "key": "first-timer",
+      "status": "active"
+    },
+    {
+      "id": "P2",
+      "key": "snippet-familiar",
+      "status": "active"
+    },
+    {
+      "id": "P3",
+      "key": "career-changer",
+      "status": "active"
+    },
+    {
+      "id": "P4",
+      "key": "hobbyist-returner",
+      "status": "active"
+    },
+    {
+      "id": "P5",
+      "key": "practitioner",
+      "status": "active"
+    },
+    {
+      "id": "P6",
+      "key": "security-learner",
+      "status": "active"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C01",
+      "key": "pedagogy",
+      "name": "Pedagogy",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "core",
+        "hobbyist-returner": "important",
+        "practitioner": "secondary",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C02",
+      "key": "autograder",
+      "name": "Autograder quality",
+      "series": "core",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "important",
+        "hobbyist-returner": "important",
+        "practitioner": "secondary",
+        "security-learner": "secondary"
+      }
+    },
+    {
+      "id": "C03",
+      "key": "feedback",
+      "name": "Feedback and hints",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "important",
+        "hobbyist-returner": "important",
+        "practitioner": "secondary",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C04",
+      "key": "currency",
+      "name": "Content currency",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "secondary",
+        "snippet-familiar": "important",
+        "career-changer": "core",
+        "hobbyist-returner": "important",
+        "practitioner": "core",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "C05",
+      "key": "accuracy",
+      "name": "Technical accuracy",
+      "series": "core",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "core",
+        "hobbyist-returner": "core",
+        "practitioner": "core",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "C06",
+      "key": "runtime",
+      "name": "Runtime fidelity",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "secondary",
+        "snippet-familiar": "important",
+        "career-changer": "important",
+        "hobbyist-returner": "secondary",
+        "practitioner": "core",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C07",
+      "key": "transfer",
+      "name": "Real-world transfer",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "secondary",
+        "snippet-familiar": "important",
+        "career-changer": "core",
+        "hobbyist-returner": "important",
+        "practitioner": "core",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "C08",
+      "key": "curriculum",
+      "name": "Curriculum breadth and depth",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "core",
+        "hobbyist-returner": "important",
+        "practitioner": "important",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C09",
+      "key": "pricing",
+      "name": "Pricing transparency",
+      "series": "core",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "core",
+        "hobbyist-returner": "important",
+        "practitioner": "secondary",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C10",
+      "key": "accessibility",
+      "name": "Accessibility",
+      "series": "core",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "core",
+        "hobbyist-returner": "core",
+        "practitioner": "core",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "C11",
+      "key": "reliability",
+      "name": "Reliability and UX",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "important",
+        "hobbyist-returner": "important",
+        "practitioner": "important",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C12",
+      "key": "localization",
+      "name": "Localization",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "secondary",
+        "hobbyist-returner": "secondary",
+        "practitioner": "secondary",
+        "security-learner": "secondary"
+      }
+    },
+    {
+      "id": "C13",
+      "key": "engagement",
+      "name": "Engagement design ethics",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "core",
+        "snippet-familiar": "core",
+        "career-changer": "important",
+        "hobbyist-returner": "important",
+        "practitioner": "secondary",
+        "security-learner": "secondary"
+      }
+    },
+    {
+      "id": "C14",
+      "key": "privacy",
+      "name": "Privacy and data handling",
+      "series": "core",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "important",
+        "hobbyist-returner": "important",
+        "practitioner": "important",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C15",
+      "key": "support",
+      "name": "Community and support",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "important",
+        "snippet-familiar": "important",
+        "career-changer": "important",
+        "hobbyist-returner": "secondary",
+        "practitioner": "secondary",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "C16",
+      "key": "credentials",
+      "name": "Credentials",
+      "series": "core",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "secondary",
+        "snippet-familiar": "secondary",
+        "career-changer": "core",
+        "hobbyist-returner": "secondary",
+        "practitioner": "important",
+        "security-learner": "important"
+      }
+    },
+    {
+      "id": "S01",
+      "key": "lab-realism",
+      "name": "Lab realism",
+      "series": "security",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "S02",
+      "key": "lab-infrastructure",
+      "name": "Lab infrastructure",
+      "series": "security",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "S03",
+      "key": "ethics-legal",
+      "name": "Legal and ethical framing",
+      "series": "security",
+      "impactTier": "high",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "S04",
+      "key": "blue-red-balance",
+      "name": "Offense/defense balance",
+      "series": "security",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "S05",
+      "key": "security-tooling",
+      "name": "Security tooling currency",
+      "series": "security",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    },
+    {
+      "id": "S06",
+      "key": "challenge-design",
+      "name": "Challenge design",
+      "series": "security",
+      "impactTier": "standard",
+      "status": "active",
+      "supersededBy": null,
+      "relevance": {
+        "first-timer": "n/a",
+        "snippet-familiar": "n/a",
+        "career-changer": "n/a",
+        "hobbyist-returner": "n/a",
+        "practitioner": "secondary",
+        "security-learner": "core"
+      }
+    }
+  ]
+}

@@ -1,14 +1,15 @@
 {
   "name": "coding-platform-quality-watch",
-  "version": "0.2.0-foundation",
+  "version": "0.3.0-criteria",
   "private": true,
   "type": "module",
   "description": "Evidence-driven quality observatory for coding learning platforms.",
   "scripts": {
     "validate": "node scripts/validate-reports.mjs",
-    "test": "npm run validate",
+    "test": "npm run validate && npm run validate:criteria",
     "build": "node scripts/build-web.mjs",
-    "serve": "npm run build && python3 -m http.server 8080 -d dist"
+    "serve": "npm run build && python3 -m http.server 8080 -d dist",
+    "validate:criteria": "node scripts/validate-criteria.mjs"
   },
   "engines": {
     "node": ">=20"
