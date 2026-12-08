@@ -43,7 +43,8 @@
     "openQuestions": [
       "How do keys/hearts limit free learners (C13 engagement)?",
       "Which price does a new user actually see per storefront (C09)?",
-      "How close are in-app runtimes to a local setup (C06)?"
+      "How close are in-app runtimes to a local setup (C06)?",
+      "Is the stray '}' part of the checked code, i.e. does the autograder accept invalid programs (C02)?"
     ],
     "sources": [
       {
@@ -111,6 +112,53 @@
       "weaknesses": [],
       "evidence": [
         "https://docs.mimo.org/plans-overview"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "accuracy",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "Displayed JavaScript is repeatedly invalid (stray closing brace) while exercises are accepted. Rating pending HITL decision on the evidence threshold.",
+      "strengths": [],
+      "weaknesses": [
+        "Invalid code shown in 3 exercises within 7 days."
+      ],
+      "evidence": [
+        "MIMO-JS-0001"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "pedagogy",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "Ambiguous multiple-choice question and imprecise explanation of block scope errors.",
+      "strengths": [],
+      "weaknesses": [
+        "Distractors partly true (ES6 question).",
+        "ReferenceError described as 'nicht mehr verfügbar'."
+      ],
+      "evidence": [
+        "MIMO-JS-0002",
+        "MIMO-JS-0004"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "localization",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "German instructions use ambiguous terms ('Klammern') and literal translations.",
+      "strengths": [],
+      "weaknesses": [
+        "Generic 'Klammern' next to code that contains both () and {}."
+      ],
+      "evidence": [
+        "MIMO-JS-0003"
       ],
       "lastReviewed": "2026-12-08",
       "staleness": "current"

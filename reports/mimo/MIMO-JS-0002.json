@@ -1,0 +1,46 @@
+{
+  "id": "MIMO-JS-0002",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": "JavaScript",
+  "title": "Ambiguous multiple-choice question 'Was war die Absicht von ES6?' with partly true distractors",
+  "observation": {
+    "expected": "A multiple-choice question has exactly one defensible answer, and distractors are clearly wrong.",
+    "actual": "The accepted answer is the vague 'Um Probleme zu beheben und die JS-Syntax zu verbessern'. The distractors 'Um neue Scopes zu erstellen' and 'Um neue reservierte Wörter einzuschließen' describe things ES6 (ES2015) actually introduced, such as block scope via let/const and new syntax keywords, so a knowledgeable learner can reasonably pick them."
+  },
+  "environment": {
+    "capturedAt": "2026-12-06T23:48:05+01:00",
+    "runtime": "Mimo iOS app (in-app JavaScript editor)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the JavaScript ES6 lesson in the Mimo iOS app (German locale).",
+      "Answer the question 'Was war die Absicht von ES6?'.",
+      "Compare the three options with the ES2015 feature list."
+    ],
+    "snippet": null
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Question with three options; the vague option is marked correct.",
+      "path": "evidence/mimo/2026-12-06_2348_es6-intent-question.png",
+      "url": null
+    },
+    {
+      "type": "source-reference",
+      "description": "ECMAScript 2015 specification: let/const declarations create block-scoped bindings (lexical environments for blocks).",
+      "path": null,
+      "url": "https://262.ecma-international.org/6.0/"
+    }
+  ],
+  "confidence": "ambiguous",
+  "status": "open",
+  "firstSeen": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "notes": "Confidence is 'ambiguous' by design: the question is not factually wrong, but it does not separate understanding from guessing. Check whether the English original has the same wording."
+}

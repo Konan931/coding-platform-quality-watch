@@ -1,0 +1,40 @@
+{
+  "id": "MIMO-JS-0003",
+  "platform": "Mimo",
+  "category": "content",
+  "language": "JavaScript",
+  "title": "German translation uses ambiguous 'Klammern' and literal 'Code den score-Parameter'",
+  "observation": {
+    "expected": "Translated instructions name the exact syntax element and read naturally in the target language.",
+    "actual": "The instruction 'In Pfeilfunktionen müssen wir die Klammern nicht hinzufügen, wenn wir nur einen Parameter haben. Code den score-Parameter.' uses the generic German 'Klammern', which can mean parentheses '()' or the curly braces '{}' that are present in the same code. 'Code den score-Parameter' is a literal rendering of English 'Code the score parameter'."
+  },
+  "environment": {
+    "capturedAt": "2026-12-06T23:34:39+01:00",
+    "runtime": "Mimo iOS app (in-app JavaScript editor)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Switch the Mimo iOS app to German.",
+      "Open the arrow function lesson with the addBonus exercise.",
+      "Read the instruction text above script.js."
+    ],
+    "snippet": "snippets/mimo/add-bonus.js"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Instruction text with 'Klammern' and 'Code den score-Parameter'; the body uses curly braces.",
+      "path": "evidence/mimo/2026-12-06_2334_add-bonus-trailing-brace.png",
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "notes": "Suggested wording: 'runden Klammern ()' and 'Gib den Parameter score ein'. Localization issue (criterion C12); the same screenshot also documents MIMO-JS-0001."
+}
