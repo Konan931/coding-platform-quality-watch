@@ -1,0 +1,116 @@
+{
+  "platform": "Enki",
+  "website": "https://www.enki.com",
+  "operator": "ENKI LABS Inc.",
+  "focus": "Daily spaced-repetition 'workouts' with an AI coach across coding, data, no-code and AI skills.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "iOS",
+      "Android"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "Free download with in-app purchases."
+      },
+      {
+        "name": "Learn Mode / EnkiPro",
+        "summary": "Subscriptions; third-party tracking lists Learn Mode at $7.99-11.99/month or up to $59.99/year and EnkiPro at $7.99/month or $47.99/year (US)."
+      }
+    ],
+    "pricing": "Two subscription families with several price points (third-party snapshot 2026-10-13).",
+    "facts": [
+      {
+        "text": "10,000+ lessons in 30+ skills; spaced-repetition revision workouts.",
+        "source": "https://apps.apple.com/app/id993753145"
+      },
+      {
+        "text": "Covers Python, JavaScript, TypeScript, Java, Go, Swift, C++, React, SQL, R and no-code tools, plus AI courses for developers and non-developers.",
+        "source": "https://apps.apple.com/app/id993753145"
+      },
+      {
+        "text": "App Store privacy label lists usage data as used to track users across other companies' apps and websites.",
+        "source": "https://apps.apple.com/tw/app/app/id993753145"
+      },
+      {
+        "text": "Price points per third-party paywall tracking.",
+        "source": "https://adapty.io/paywall-library/enki-learn-coding-programming/"
+      }
+    ],
+    "openQuestions": [
+      "Does spaced repetition translate into the ability to write programs (C07)?",
+      "Accuracy and safety of the AI coach answers (C05, C03)."
+    ],
+    "sources": [
+      {
+        "id": "enki-appstore-us",
+        "url": "https://apps.apple.com/app/id993753145",
+        "title": "Enki: Learn Coding/Programming (App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "enki-appstore-tw",
+        "url": "https://apps.apple.com/tw/app/app/id993753145",
+        "title": "Enki (App Store listing incl. privacy label)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "enki-adapty",
+        "url": "https://adapty.io/paywall-library/enki-learn-coding-programming/",
+        "title": "Enki paywall and prices (updated 2026-10-13)",
+        "kind": "third-party",
+        "publisher": "Adapty",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "privacy",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "App Store privacy label declares usage data used for cross-app tracking.",
+      "strengths": [],
+      "weaknesses": [
+        "Tracking declared in the App Store privacy label."
+      ],
+      "evidence": [
+        "https://apps.apple.com/tw/app/app/id993753145"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "accessibility",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Developer has not declared supported accessibility features in the App Store; not a test result.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/tw/app/app/id993753145"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "pricing",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Two overlapping subscription families with multiple price points.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://adapty.io/paywall-library/enki-learn-coding-programming/"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

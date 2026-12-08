@@ -1,0 +1,133 @@
+{
+  "platform": "Programiz",
+  "website": "https://www.programiz.com",
+  "operator": "Parewa Labs Pvt. Ltd.",
+  "focus": "Separate single-language apps (Learn Python, Learn C, Learn Java) with free course content and a paid APP+/PRO tier.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "apps": [
+      "Learn Python: Programiz",
+      "Learn C Programming: Programiz",
+      "Learn Java: Programiz"
+    ],
+    "plans": [
+      {
+        "name": "Free mode",
+        "summary": "All course content and examples free (per Learn Python listing)."
+      },
+      {
+        "name": "APP+ / PRO",
+        "summary": "Ad-free, unlimited code runs, certificate; US: $2.49/month, $29.99/year, plus a $14.99/year variant and several lifetime tiers ($19.99-$79.99)."
+      }
+    ],
+    "pricing": "Per-app subscriptions at $2.49/month or $29.99/year (US) with multiple lifetime price points.",
+    "facts": [
+      {
+        "text": "Learn Python free mode includes all course content and examples.",
+        "source": "https://apps.apple.com/th/app/id1472188189?l=th"
+      },
+      {
+        "text": "PRO adds an ad-free experience, unlimited code runs and a completion certificate.",
+        "source": "https://apps.apple.com/ms/app/learn-c-programming-programiz/id1533942237"
+      },
+      {
+        "text": "Learn Java lists eight in-app purchase options including five lifetime tiers.",
+        "source": "https://apps.apple.com/jm/app/id1560806156?l=en-gb"
+      },
+      {
+        "text": "App Store privacy label lists identifiers as used to track users.",
+        "source": "https://apps.apple.com/gw/app/learn-c-programming-programiz/id1533942237?l=fr-FR"
+      }
+    ],
+    "openQuestions": [
+      "How limited are code runs in free mode (C06, C13)?",
+      "Why several lifetime price tiers exist in one storefront (C09)."
+    ],
+    "sources": [
+      {
+        "id": "programiz-python-appstore",
+        "url": "https://apps.apple.com/th/app/id1472188189?l=th",
+        "title": "Learn Python: Programiz (App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "programiz-c-appstore",
+        "url": "https://apps.apple.com/ms/app/learn-c-programming-programiz/id1533942237",
+        "title": "Learn C Programming: Programiz (App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "programiz-c-appstore-fr",
+        "url": "https://apps.apple.com/gw/app/learn-c-programming-programiz/id1533942237?l=fr-FR",
+        "title": "Learn C Programming: Programiz (App Store listing incl. privacy label)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "programiz-java-appstore",
+        "url": "https://apps.apple.com/jm/app/id1560806156?l=en-gb",
+        "title": "Learn Java: Programiz (App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Low entry price, but many parallel lifetime tiers per app.",
+      "strengths": [
+        "Course content free; low monthly price."
+      ],
+      "weaknesses": [
+        "Multiple lifetime price points listed at once."
+      ],
+      "evidence": [
+        "https://apps.apple.com/ms/app/learn-c-programming-programiz/id1533942237",
+        "https://apps.apple.com/jm/app/id1560806156?l=en-gb"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "privacy",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "App Store privacy label declares identifiers used for tracking.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/gw/app/learn-c-programming-programiz/id1533942237?l=fr-FR"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "runtime",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Free tier appears to cap code runs ('unlimited code runs' is a PRO feature); limit not yet measured.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/ms/app/learn-c-programming-programiz/id1533942237"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

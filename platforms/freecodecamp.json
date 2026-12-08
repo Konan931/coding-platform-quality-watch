@@ -1,0 +1,138 @@
+{
+  "platform": "freeCodeCamp",
+  "website": "https://www.freecodecamp.org",
+  "operator": "freeCodeCamp (nonprofit)",
+  "focus": "Free, project-based full stack curriculum (version 10) with exam-based certifications.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "Web",
+      "iOS",
+      "Android"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "All curriculum, projects and certifications are free."
+      }
+    ],
+    "pricing": "Free; donation-funded nonprofit.",
+    "facts": [
+      {
+        "text": "Version 10 of the full stack curriculum is a series of six certifications; four were live by December 2025, Front End Libraries and Back End Development were announced for 2026.",
+        "source": "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/"
+      },
+      {
+        "text": "After all six certifications, learners build a capstone reviewed by an experienced developer.",
+        "source": "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/"
+      },
+      {
+        "text": "The full stack capstone certification takes around 1,800 hours of coursework, compared with about 300 hours for a first certification in the legacy curriculum.",
+        "source": "https://www.freecodecamp.org/news/introducing-freecodecamp-checkpoint-certifications/"
+      },
+      {
+        "text": "Certification exams launched and were reported as growing in July 2026.",
+        "source": "https://forum.freecodecamp.org/t/freecodecamp-certification-exams-are-taking-off/793797"
+      },
+      {
+        "text": "Lecture videos were removed from the curriculum (announcement topic).",
+        "source": "https://forum.freecodecamp.org/top"
+      }
+    ],
+    "openQuestions": [
+      "Which of the 2026 certifications are live as of today (C04)?",
+      "Impact of removed lecture videos on beginners (C01).",
+      "Exam integrity and recognition of the new certifications (C16)."
+    ],
+    "sources": [
+      {
+        "id": "fcc-christmas-2025",
+        "url": "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/",
+        "title": "Christmas gifts from the freeCodeCamp community (2025)",
+        "kind": "official",
+        "publisher": "freeCodeCamp",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "fcc-checkpoint-certs",
+        "url": "https://www.freecodecamp.org/news/introducing-freecodecamp-checkpoint-certifications/",
+        "title": "Introducing freeCodeCamp checkpoint certifications",
+        "kind": "official",
+        "publisher": "freeCodeCamp",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "fcc-exams-forum",
+        "url": "https://forum.freecodecamp.org/t/freecodecamp-certification-exams-are-taking-off/793797",
+        "title": "freeCodeCamp certification exams are taking off (2026-07-10)",
+        "kind": "official",
+        "publisher": "freeCodeCamp forum",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "fcc-forum-top",
+        "url": "https://forum.freecodecamp.org/top",
+        "title": "freeCodeCamp forum top topics (incl. 'Removal of Lecture Videos from our Curriculum')",
+        "kind": "official",
+        "publisher": "freeCodeCamp forum",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "fcc-review-skillscouter",
+        "url": "https://skillscouter.com/freecodecamp-review/",
+        "title": "freeCodeCamp Review (2026)",
+        "kind": "third-party",
+        "publisher": "SkillScouter",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "strong",
+      "confidence": "confirmed",
+      "summary": "Entirely free with no paywalled tier, confirmed by official and independent sources.",
+      "strengths": [
+        "No paywall, no time limits, free certifications."
+      ],
+      "weaknesses": [],
+      "evidence": [
+        "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/",
+        "https://skillscouter.com/freecodecamp-review/"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current",
+      "evidenceRationale": "High-impact criterion: official statement plus independent 2026 review agree; nothing to purchase, so checkout risks do not apply."
+    },
+    {
+      "criterion": "currency",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Curriculum rebuilt as version 10 with new certifications rolling out through 2026; rollout status needs a dated check.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://www.freecodecamp.org/news/christmas-gifts-freecodecamp-community-2025/",
+        "https://www.freecodecamp.org/news/introducing-freecodecamp-checkpoint-certifications/"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "credentials",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Exam-based certifications modeled on industry certs; recognition not yet assessed.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://forum.freecodecamp.org/t/freecodecamp-certification-exams-are-taking-off/793797",
+        "https://www.freecodecamp.org/news/introducing-freecodecamp-checkpoint-certifications/"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}
