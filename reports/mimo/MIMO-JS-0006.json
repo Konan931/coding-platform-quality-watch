@@ -1,0 +1,45 @@
+{
+  "id": "MIMO-JS-0006",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": "JavaScript",
+  "title": "'Attribute values must be in quotes' presented as a general rule for DOM property updates",
+  "observation": {
+    "expected": "The lesson explains that string values need quotes because they are string literals; numbers and booleans do not.",
+    "actual": "'Wir können auch Attributwerte aktualisieren. Dabei müssen wir daran denken, die Werte in Anführungszeichen zu setzen.' The example (el.src = \"https://...\") is a string, but the rule as worded is wrong for numeric properties such as el.width = 100."
+  },
+  "environment": {
+    "capturedAt": "2026-09-19T02:49:28+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the JavaScript DOM lesson on updating attributes in the Mimo iOS app (German locale).",
+      "Read the explanation above script.js."
+    ],
+    "snippet": null
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Explanation with the quote rule; exercise accepted.",
+      "path": "evidence/mimo/2026-09-19_0249_src-quotes-instruction.png",
+      "url": null
+    },
+    {
+      "type": "source-reference",
+      "description": "MDN: HTMLImageElement.width is a number property.",
+      "path": null,
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/width"
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-09-19",
+  "lastVerified": "2026-09-19",
+  "notes": "Low severity overgeneralization; risks confusion between HTML attribute syntax and JavaScript string literals."
+}

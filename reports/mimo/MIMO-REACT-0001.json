@@ -1,0 +1,45 @@
+{
+  "id": "MIMO-REACT-0001",
+  "platform": "Mimo",
+  "category": "content",
+  "language": "JavaScript",
+  "title": "React children answer says parents can pass 'reines HTML'; inconsistent forms of address",
+  "observation": {
+    "expected": "The answer describes children as JSX (elements, components or text), and all options use the same register.",
+    "actual": "The accepted answer says the parent can pass 'einfachen Text, reines HTML oder andere Komponenten'. In React, children are JSX elements, not raw HTML strings (an HTML string renders as text). Options mix impersonal phrasing with 'Indem du sicherstellst', and 'props' is written in lower and upper case on the same screen."
+  },
+  "environment": {
+    "capturedAt": "2026-03-21T09:02:36+01:00",
+    "runtime": "Mimo iOS app (unlimited hearts shown, light theme)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the React props lesson in the Mimo iOS app (German locale).",
+      "Answer 'Wie können children Props die Flexibilität einer React-Komponente verbessern?'."
+    ],
+    "snippet": null
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Four options; 'reines HTML' answer marked correct.",
+      "path": "evidence/mimo/2026-03-21_0902_react-children-question.png",
+      "url": null
+    },
+    {
+      "type": "source-reference",
+      "description": "React documentation: passing JSX as children.",
+      "path": null,
+      "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children"
+    }
+  ],
+  "confidence": "ambiguous",
+  "status": "open",
+  "firstSeen": "2026-03-21",
+  "lastVerified": "2026-03-21",
+  "notes": "'reines HTML' may be a loose translation of 'HTML elements'. Earliest screenshot in the set (March 2026)."
+}

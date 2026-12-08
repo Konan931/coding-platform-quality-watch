@@ -1,0 +1,70 @@
+{
+  "id": "MIMO-PED-0001",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": null,
+  "title": "Many knowledge checks offer only two answer options (50% guess rate)",
+  "observation": {
+    "expected": "Knowledge checks have enough plausible options that guessing rarely succeeds, so a correct answer indicates understanding.",
+    "actual": "Four of the collected questions offer exactly two options: flex-grow (MIMO-CSS-0001), for vs. while (MIMO-JS-0005), empty input value, and stylesheet linking. A learner passes each by chance half of the time. The reporter also states that some drag-and-drop exercises offer a single token, which tests no decision at all."
+  },
+  "environment": {
+    "capturedAt": "2026-10-21T23:50:23+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Collect multiple-choice screens across HTML, CSS and JavaScript lessons.",
+      "Count the options per question.",
+      "For drag-and-drop exercises, record how many tokens are offered per blank before answering."
+    ],
+    "snippet": null
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Two options (flexbox).",
+      "path": "evidence/mimo/2026-10-21_2350_flex-grow-question.png",
+      "url": null
+    },
+    {
+      "type": "screenshot",
+      "description": "Two options (loops).",
+      "path": "evidence/mimo/2026-10-03_0528_for-vs-while-question.png",
+      "url": null
+    },
+    {
+      "type": "screenshot",
+      "description": "Two options (input value); the accepted answer is technically correct.",
+      "path": "evidence/mimo/2026-09-19_0013_input-empty-value-question.png",
+      "url": null
+    },
+    {
+      "type": "screenshot",
+      "description": "Two options (stylesheet linking); index.html and script.js tabs not captured.",
+      "path": "evidence/mimo/2026-09-19_0253_stylesheet-question.png",
+      "url": null
+    },
+    {
+      "type": "manual-observation",
+      "description": "Reporter statement: some drag-and-drop exercises offer only one token. No screenshot of the token bar before answering yet.",
+      "path": null,
+      "url": null
+    },
+    {
+      "type": "counterevidence",
+      "description": "The React children question offers four options (MIMO-REACT-0001), so not all checks are binary.",
+      "path": "evidence/mimo/2026-03-21_0902_react-children-question.png",
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-09-19",
+  "lastVerified": "2026-10-21",
+  "notes": "The two-option part is reproduced; the single-token drag-and-drop part is unverified until a screenshot of the token bar exists. Share of binary questions across a whole course is still unknown."
+}

@@ -67,5 +67,5 @@
   "status": "open",
   "firstSeen": "2026-11-30",
   "lastVerified": "2026-12-06",
-  "notes": "Observed in 3 exercises over 7 days. Open questions: is the brace only a rendering artifact of the fill-in template, or part of the checked code (then the autograder accepts invalid programs)? Does it also appear in the English locale and on Android/web? The reporter states the issue has persisted for a long time; earlier dated evidence would strengthen the 'long-lived' claim."
+  "notes": "Observed in 3 exercises over 7 days. Open questions: is the brace only a rendering artifact of the fill-in template, or part of the checked code (then the autograder accepts invalid programs)? Does it also appear in the English locale and on Android/web? The reporter states the issue has persisted for a long time; earlier dated evidence would strengthen the 'long-lived' claim. Related: MIMO-HTML-0001 shows the same stray brace in an HTML exercise on 2026-09-20, extending the observed span to about 11 weeks."
 }

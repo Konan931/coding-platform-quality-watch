@@ -120,13 +120,18 @@
       "criterion": "accuracy",
       "rating": "insufficient-evidence",
       "confidence": "reproduced",
-      "summary": "Displayed JavaScript is repeatedly invalid (stray closing brace) while exercises are accepted. Rating pending HITL decision on the evidence threshold.",
+      "summary": "Invalid code shown in HTML and JavaScript exercises over about 11 weeks (stray closing brace), plus imprecise statements on flex-grow and React children. Rating pending HITL decision.",
       "strengths": [],
       "weaknesses": [
-        "Invalid code shown in 3 exercises within 7 days."
+        "Stray '}' in 4 exercises across HTML and JavaScript (2026-09-20 to 2026-12-06).",
+        "flex-grow explanation ignores sibling items.",
+        "'reines HTML' as React children."
       ],
       "evidence": [
-        "MIMO-JS-0001"
+        "MIMO-JS-0001",
+        "MIMO-HTML-0001",
+        "MIMO-CSS-0001",
+        "MIMO-REACT-0001"
       ],
       "lastReviewed": "2026-12-08",
       "staleness": "current"
@@ -139,11 +144,19 @@
       "strengths": [],
       "weaknesses": [
         "Distractors partly true (ES6 question).",
-        "ReferenceError described as 'nicht mehr verfügbar'."
+        "ReferenceError described as 'nicht mehr verfügbar'.",
+        "Non-equivalent loops used to compare readability.",
+        "Instruction attributes same-line layout to added inline code.",
+        "Overgeneralized quoting rule.",
+        "Many binary questions (50% guess rate)."
       ],
       "evidence": [
         "MIMO-JS-0002",
-        "MIMO-JS-0004"
+        "MIMO-JS-0004",
+        "MIMO-JS-0005",
+        "MIMO-HTML-0002",
+        "MIMO-JS-0006",
+        "MIMO-PED-0001"
       ],
       "lastReviewed": "2026-12-08",
       "staleness": "current"
@@ -155,10 +168,12 @@
       "summary": "German instructions use ambiguous terms ('Klammern') and literal translations.",
       "strengths": [],
       "weaknesses": [
-        "Generic 'Klammern' next to code that contains both () and {}."
+        "Generic 'Klammern' next to code that contains both () and {}.",
+        "English question on an otherwise German screen."
       ],
       "evidence": [
-        "MIMO-JS-0003"
+        "MIMO-JS-0003",
+        "MIMO-L10N-0001"
       ],
       "lastReviewed": "2026-12-08",
       "staleness": "current"

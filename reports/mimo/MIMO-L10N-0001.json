@@ -1,0 +1,40 @@
+{
+  "id": "MIMO-L10N-0001",
+  "platform": "Mimo",
+  "category": "ux",
+  "language": null,
+  "title": "Mixed-language lesson screen: English question with German UI and feedback",
+  "observation": {
+    "expected": "With the app set to German, lesson content and feedback appear in the same language.",
+    "actual": "The question and answers are in English ('Why is the code of a for loop easier to read...'), while the streak banner ('14 HINTEREINANDER!'), feedback ('Weiter so!', 'Lass uns so weitermachen.') and button ('Weiter') are German."
+  },
+  "environment": {
+    "capturedAt": "2026-10-03T05:28:58+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Set the Mimo iOS app to German.",
+      "Open the JavaScript loops lesson.",
+      "Compare the language of the question with the surrounding UI."
+    ],
+    "snippet": null
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "English question, German UI strings on the same screen.",
+      "path": "evidence/mimo/2026-10-03_0528_for-vs-while-question.png",
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-10-03",
+  "lastVerified": "2026-10-03",
+  "notes": "Localization coverage gap (criterion C12). Open question: deliberate fallback for untranslated items or missing translation?"
+}

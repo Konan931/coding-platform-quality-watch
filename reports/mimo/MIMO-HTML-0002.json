@@ -1,0 +1,46 @@
+{
+  "id": "MIMO-HTML-0002",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": "HTML",
+  "title": "'Add the code so that the two text elements appear on the same line' although they already do",
+  "observation": {
+    "expected": "The instruction describes what the code to be added actually changes.",
+    "actual": "The blanks are <div>, <strong> and </strong>. 'Hint:' and the <a> link are rendered on the same line with or without the <strong> wrapper, because both are inline content; a block element such as <p> would be needed to break the line. The instruction suggests the added code causes the same-line layout."
+  },
+  "environment": {
+    "capturedAt": "2026-09-29T20:48:16+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "en"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the HTML inline elements lesson in the Mimo app (English).",
+      "Read the instruction and the blanks.",
+      "Render the snippet with <strong>, without any wrapper, and with <p>, and compare the vertical position of 'Hint:' and the link."
+    ],
+    "snippet": "snippets/mimo/render_checks.py"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Instruction and code with highlighted blanks (cropped screenshot).",
+      "path": "evidence/mimo/2026-09-29_2048_html-same-line-instruction.jpg",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Headless Google Chrome via Playwright (snippets/mimo/render_checks.py): with <strong> and without wrapper both elements share top=8px (same line); with <p> the link moves to top=26px.",
+      "path": null,
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-09-29",
+  "lastVerified": "2026-09-29",
+  "notes": "The lesson goal (inline vs. block) is valid; the instruction reverses cause and effect. Screenshot is cropped, so locale and accepted result are inferred from the visible text."
+}
