@@ -1,0 +1,78 @@
+---
+// Status badge: always symbol plus text, never color alone (DWP rules of use, WCAG 1.4.1).
+interface Props {
+  kind: "rating" | "confidence" | "status" | "relevance" | "category" | "source";
+  value: string;
+  /** Compact: unknown or not applicable ratings shrink to their symbol (full text stays for screen readers). */
+  compact?: boolean;
+}
+const { kind, value, compact = false } = Astro.props;
+
+const map: Record<string, Record<string, { symbol: string; tone: string; label?: string }>> = {
+  rating: {
+    strong: { symbol: "▲", tone: "ok", label: "Strong" },
+    adequate: { symbol: "■", tone: "a", label: "Adequate" },
+    weak: { symbol: "▼", tone: "bad", label: "Weak" },
+    "insufficient-evidence": { symbol: "○", tone: "muted", label: "Insufficient evidence" },
+    "not-applicable": { symbol: "–", tone: "muted", label: "Not applicable" }
+  },
+  confidence: {
+    confirmed: { symbol: "✓✓", tone: "ok" },
+    reproduced: { symbol: "✓", tone: "ok" },
+    unverified: { symbol: "?", tone: "warn" },
+    ambiguous: { symbol: "≈", tone: "b" },
+    "environment-specific": { symbol: "◇", tone: "b" }
+  },
+  status: {
+    open: { symbol: "●", tone: "bad" },
+    monitoring: { symbol: "◔", tone: "warn" },
+    fixed: { symbol: "✓", tone: "ok" },
+    regression: { symbol: "↺", tone: "bad" },
+    outdated: { symbol: "⌛", tone: "muted" },
+    unreproducible: { symbol: "∅", tone: "muted" }
+  },
+  relevance: {
+    core: { symbol: "★", tone: "a", label: "Core" },
+    important: { symbol: "☆", tone: "b", label: "Important" },
+    secondary: { symbol: "·", tone: "muted", label: "Secondary" },
+    "n/a": { symbol: "–", tone: "muted", label: "Not relevant" }
+  }
+};
+
+const entry = map[kind]?.[value] ?? { symbol: "", tone: "neutral" };
+const label = entry.label ?? value;
+const prefix = kind === "confidence" ? "Confidence: " : kind === "status" ? "Status: " : kind === "rating" ? "Rating: " : "";
+---
+{compact && kind === "rating" && (value === "insufficient-evidence" || value === "not-applicable") ? (
+  <span class="badge-quiet" title={`${prefix}${label}`}>
+    <span aria-hidden="true">{entry.symbol}</span><span class="visually-hidden">{prefix}{label}</span>
+  </span>
+) : (
+  <span class={`badge tone-${entry.tone}`} title={`${prefix}${label}`}>
+    {entry.symbol && <span aria-hidden="true">{entry.symbol}</span>}
+    <span><span class="visually-hidden">{prefix}</span>{label}</span>
+  </span>
+)}
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    font-family: var(--dwp-font-mono);
+    font-size: .75rem;
+    letter-spacing: .02em;
+    line-height: 1.2;
+    padding: .25em .6em;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .badge-quiet { color: var(--dwp-muted); font-family: var(--dwp-font-mono); padding-inline: .6em; }
+  .tone-ok { color: var(--dwp-ok); }
+  .tone-a { color: var(--dwp-signal-a); }
+  .tone-b { color: var(--dwp-signal-b); }
+  .tone-bad { color: var(--dwp-bad); }
+  .tone-warn { color: var(--dwp-warn); }
+  .tone-muted, .tone-neutral { color: var(--dwp-muted); }
+</style>

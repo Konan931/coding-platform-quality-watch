@@ -5,32 +5,44 @@
     {
       "id": "P1",
       "key": "first-timer",
-      "status": "active"
+      "status": "active",
+      "name": "First-timer",
+      "description": "Has never written code."
     },
     {
       "id": "P2",
       "key": "snippet-familiar",
-      "status": "active"
+      "status": "active",
+      "name": "Snippet-familiar",
+      "description": "Knows some code fragments, has not built anything on their own."
     },
     {
       "id": "P3",
       "key": "career-changer",
-      "status": "active"
+      "status": "active",
+      "name": "Career changer",
+      "description": "Aims for a job; time and money are limited, needs job-relevant skills."
     },
     {
       "id": "P4",
       "key": "hobbyist-returner",
-      "status": "active"
+      "status": "active",
+      "name": "Hobbyist / returner",
+      "description": "Learned some programming before; returns or learns for fun."
     },
     {
       "id": "P5",
       "key": "practitioner",
-      "status": "active"
+      "status": "active",
+      "name": "Practitioner",
+      "description": "Has real-world programming experience; upskills in a new language or area."
     },
     {
       "id": "P6",
       "key": "security-learner",
-      "status": "active"
+      "status": "active",
+      "name": "Security learner",
+      "description": "Learns cybersecurity, offensive and/or defensive."
     }
   ],
   "criteria": [
@@ -49,7 +61,8 @@
         "hobbyist-returner": "important",
         "practitioner": "secondary",
         "security-learner": "important"
-      }
+      },
+      "question": "Does the platform teach concepts, or only the steps needed to pass the exercise?"
     },
     {
       "id": "C02",
@@ -66,7 +79,8 @@
         "hobbyist-returner": "important",
         "practitioner": "secondary",
         "security-learner": "secondary"
-      }
+      },
+      "question": "Does automatic checking judge correctness fairly?"
     },
     {
       "id": "C03",
@@ -83,7 +97,8 @@
         "hobbyist-returner": "important",
         "practitioner": "secondary",
         "security-learner": "important"
-      }
+      },
+      "question": "When a learner is stuck, does the platform help them think, or just give the answer away?"
     },
     {
       "id": "C04",
@@ -100,7 +115,8 @@
         "hobbyist-returner": "important",
         "practitioner": "core",
         "security-learner": "core"
-      }
+      },
+      "question": "Does the content reflect current language versions, tools, and practice?"
     },
     {
       "id": "C05",
@@ -117,7 +133,8 @@
         "hobbyist-returner": "core",
         "practitioner": "core",
         "security-learner": "core"
-      }
+      },
+      "question": "Is what the platform says technically correct?"
     },
     {
       "id": "C06",
@@ -134,7 +151,8 @@
         "hobbyist-returner": "secondary",
         "practitioner": "core",
         "security-learner": "important"
-      }
+      },
+      "question": "Does the in-browser environment behave like a real one?"
     },
     {
       "id": "C07",
@@ -151,7 +169,8 @@
         "hobbyist-returner": "important",
         "practitioner": "core",
         "security-learner": "core"
-      }
+      },
+      "question": "Can learners do the same things outside the platform afterwards?"
     },
     {
       "id": "C08",
@@ -168,7 +187,8 @@
         "hobbyist-returner": "important",
         "practitioner": "important",
         "security-learner": "important"
-      }
+      },
+      "question": "What does the platform actually cover, and how deep does it go?"
     },
     {
       "id": "C09",
@@ -185,7 +205,8 @@
         "hobbyist-returner": "important",
         "practitioner": "secondary",
         "security-learner": "important"
-      }
+      },
+      "question": "Is it clear what is free, what costs money, and what learners get for it?"
     },
     {
       "id": "C10",
@@ -202,7 +223,8 @@
         "hobbyist-returner": "core",
         "practitioner": "core",
         "security-learner": "core"
-      }
+      },
+      "question": "Can learners with disabilities use the platform?"
     },
     {
       "id": "C11",
@@ -219,7 +241,8 @@
         "hobbyist-returner": "important",
         "practitioner": "important",
         "security-learner": "important"
-      }
+      },
+      "question": "Does the platform work consistently across devices?"
     },
     {
       "id": "C12",
@@ -236,7 +259,8 @@
         "hobbyist-returner": "secondary",
         "practitioner": "secondary",
         "security-learner": "secondary"
-      }
+      },
+      "question": "Do translated versions match the original in quality?"
     },
     {
       "id": "C13",
@@ -253,7 +277,8 @@
         "hobbyist-returner": "important",
         "practitioner": "secondary",
         "security-learner": "secondary"
-      }
+      },
+      "question": "Does gamification support learning, or does it optimize for time-on-app?"
     },
     {
       "id": "C14",
@@ -270,7 +295,8 @@
         "hobbyist-returner": "important",
         "practitioner": "important",
         "security-learner": "important"
-      }
+      },
+      "question": "How does the platform treat learner data?"
     },
     {
       "id": "C15",
@@ -287,7 +313,8 @@
         "hobbyist-returner": "secondary",
         "practitioner": "secondary",
         "security-learner": "important"
-      }
+      },
+      "question": "Do learners get help, and do reported issues get fixed?"
     },
     {
       "id": "C16",
@@ -304,7 +331,8 @@
         "hobbyist-returner": "secondary",
         "practitioner": "important",
         "security-learner": "important"
-      }
+      },
+      "question": "What is a certificate from this platform actually worth?"
     },
     {
       "id": "S01",
@@ -321,7 +349,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Do labs resemble systems and attack paths found in real environments?"
     },
     {
       "id": "S02",
@@ -338,7 +367,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Do machines, VPN, and in-browser attack boxes work reliably?"
     },
     {
       "id": "S03",
@@ -355,7 +385,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Does the platform teach where the legal and ethical lines are?"
     },
     {
       "id": "S04",
@@ -372,7 +403,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Are defensive skills covered alongside offensive ones?"
     },
     {
       "id": "S05",
@@ -389,7 +421,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Are tools, CVEs, and techniques current, and are outdated ones marked as historical?"
     },
     {
       "id": "S06",
@@ -406,7 +439,8 @@
         "hobbyist-returner": "n/a",
         "practitioner": "secondary",
         "security-learner": "core"
-      }
+      },
+      "question": "Does progression move from guided walkthroughs to unguided challenges?"
     }
   ]
 }

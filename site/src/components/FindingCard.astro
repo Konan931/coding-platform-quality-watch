@@ -1,0 +1,41 @@
+---
+import Badge from "./Badge.astro";
+import type { Finding } from "../lib/data";
+
+interface Props { finding: Finding; }
+const { finding } = Astro.props;
+const searchText = [finding.id, finding.platform, finding.category, finding.language ?? "", finding.title].join(" ").toLowerCase();
+---
+<li class="finding" data-finding data-search={searchText} data-platform={finding.platform} data-category={finding.category} data-confidence={finding.confidence}>
+  <article>
+    <p class="finding-meta mono">
+      <span>{finding.id}</span>
+      <span aria-hidden="true">·</span>
+      <span>{finding.platform}</span>
+      <span aria-hidden="true">·</span>
+      <span>{finding.category}</span>
+    </p>
+    <h3><a href={`/findings/${finding.id}/`}>{finding.title}</a></h3>
+    <p class="finding-badges">
+      <Badge kind="confidence" value={finding.confidence} />
+      <Badge kind="status" value={finding.status} />
+      <span class="muted dates">first seen {finding.firstSeen} · verified {finding.lastVerified}</span>
+    </p>
+  </article>
+</li>
+
+<style>
+  .finding {
+    list-style: none;
+    border: 1px solid var(--dwp-line);
+    background: var(--dwp-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-6);
+  }
+  .finding h3 { margin: var(--space-1) 0 var(--space-3); font-size: 1.05rem; line-height: 1.35; }
+  .finding h3 a { color: var(--dwp-text); text-decoration: none; }
+  .finding h3 a:hover { text-decoration: underline; color: var(--dwp-signal-a); }
+  .finding-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: .75rem; color: var(--dwp-muted); margin: 0; letter-spacing: .04em; }
+  .finding-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+  .dates { font-size: .8rem; }
+</style>

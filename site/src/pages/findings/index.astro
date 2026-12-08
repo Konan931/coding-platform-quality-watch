@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import FindingCard from "../../components/FindingCard.astro";
+import { findings, issueUrl } from "../../lib/data";
+
+const sorted = [...findings].sort((a, b) => b.lastVerified.localeCompare(a.lastVerified) || a.id.localeCompare(b.id));
+const platforms = [...new Set(findings.map((f) => f.platform))].sort();
+const categories = [...new Set(findings.map((f) => f.category))].sort();
+const confidences = [...new Set(findings.map((f) => f.confidence))].sort();
+---
+<Base title="Findings" description="Reproducible quality findings across coding-learning platforms.">
+  <p class="eyebrow">Normalized evidence</p>
+  <h1>Findings</h1>
+  <p class="lede">Each finding records what was expected, what was observed, under which environment, and how confident we are.</p>
+  <p><a class="button" href={issueUrl("quality-finding.yml", { title: "[Finding]: " })}>Report a finding on GitHub</a></p>
+
+  <form class="filters" role="search" aria-label="Filter findings" data-filters>
+    <div>
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" placeholder="ID, title, language…" autocomplete="off" />
+    </div>
+    <div>
+      <label for="platform">Platform</label>
+      <select id="platform" name="platform">
+        <option value="">All platforms</option>
+        {platforms.map((p) => <option value={p}>{p}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">All categories</option>
+        {categories.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="confidence">Confidence</label>
+      <select id="confidence" name="confidence">
+        <option value="">Any confidence</option>
+        {confidences.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+  </form>
+
+  <p class="muted" aria-live="polite" data-count>{sorted.length} findings</p>
+  <ul class="list">
+    {sorted.map((finding) => <FindingCard finding={finding} />)}
+  </ul>
+</Base>
+
+<script>
+  // Progressive enhancement: the full list is server-rendered; filtering only hides items.
+  const form = document.querySelector<HTMLFormElement>("[data-filters]");
+  const items = [...document.querySelectorAll<HTMLElement>("[data-finding]")];
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  function apply() {
+    if (!form) return;
+    const data = new FormData(form);
+    const q = String(data.get("q") ?? "").trim().toLowerCase();
+    const platform = String(data.get("platform") ?? "");
+    const category = String(data.get("category") ?? "");
+    const confidence = String(data.get("confidence") ?? "");
+    let visible = 0;
+    for (const item of items) {
+      const match =
+        (!q || (item.dataset.search ?? "").includes(q)) &&
+        (!platform || item.dataset.platform === platform) &&
+        (!category || item.dataset.category === category) &&
+        (!confidence || item.dataset.confidence === confidence);
+      item.hidden = !match;
+      if (match) visible++;
+    }
+    if (count) count.textContent = visible === items.length ? `${items.length} findings` : `${visible} of ${items.length} findings`;
+  }
+  form?.addEventListener("input", apply);
+  form?.addEventListener("submit", (event) => event.preventDefault());
+</script>
+
+<style>
+  .list { padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+</style>

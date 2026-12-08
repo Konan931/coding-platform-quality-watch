@@ -1,0 +1,193 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import {
+  findings,
+  findingById,
+  criteriaCitingFinding,
+  criterionByKey,
+  readSnippet,
+  isImage,
+  slugOfPlatform,
+  issueUrl,
+  repoUrl,
+  type Finding
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return findings.map((finding) => ({ params: { id: finding.id }, props: { finding } }));
+}
+
+interface Props { finding: Finding; }
+const { finding } = Astro.props;
+
+const platformSlug = slugOfPlatform(finding.platform);
+const snippet = readSnippet(finding.reproduction.snippet);
+const citedBy = criteriaCitingFinding(finding.id);
+const counter = finding.evidence.filter((e) => e.type === "counterevidence");
+const supporting = finding.evidence.filter((e) => e.type !== "counterevidence");
+const envLabel: Record<string, string> = { capturedAt: "Captured", runtime: "Runtime", browser: "Browser", os: "OS", device: "Device", locale: "Locale" };
+const envRows = Object.entries(finding.environment).filter(([, value]) => value).map(([key, value]) => [envLabel[key] ?? key, value] as const);
+
+// Link IDs of other findings mentioned in free text.
+const relatedIds = [...new Set((finding.notes ?? "").match(/[A-Z0-9]+-[A-Z0-9]+-\d{4}/g) ?? [])]
+  .filter((id) => id !== finding.id && findingById.has(id));
+
+const evidenceTypeLabel: Record<string, string> = {
+  "runtime-output": "Runtime output",
+  "reproduction-snippet": "Reproduction snippet",
+  screenshot: "Screenshot",
+  "source-reference": "Source reference",
+  "platform-response": "Platform response",
+  "manual-observation": "Manual observation",
+  counterevidence: "Counterevidence"
+};
+---
+<Base title={`${finding.id}: ${finding.title}`} description={finding.observation.actual.slice(0, 155)}>
+  <nav aria-label="Breadcrumb" class="crumbs mono">
+    <a href="/findings/">Findings</a> <span aria-hidden="true">/</span> <span aria-current="page">{finding.id}</span>
+  </nav>
+
+  <header class="finding-head">
+    <p class="eyebrow">{finding.id} · {finding.category}{finding.language ? ` · ${finding.language}` : ""}</p>
+    <h1>{finding.title}</h1>
+    <p class="badges">
+      <Badge kind="confidence" value={finding.confidence} />
+      <Badge kind="status" value={finding.status} />
+    </p>
+    <dl class="meta-list">
+      <dt>Platform</dt>
+      <dd>{platformSlug ? <a href={`/platforms/${platformSlug}/`}>{finding.platform}</a> : finding.platform}</dd>
+      <dt>First seen</dt><dd>{finding.firstSeen}</dd>
+      <dt>Last verified</dt><dd>{finding.lastVerified}</dd>
+    </dl>
+  </header>
+
+  <section aria-labelledby="obs">
+    <h2 id="obs">Observation</h2>
+    <div class="obs-grid">
+      <div class="card">
+        <h3>Expected</h3>
+        <p>{finding.observation.expected}</p>
+      </div>
+      <div class="card actual">
+        <h3>Observed</h3>
+        <p>{finding.observation.actual}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="repro">
+    <h2 id="repro">Reproduction</h2>
+    <ol class="steps">
+      {finding.reproduction.steps.map((step) => <li>{step}</li>)}
+    </ol>
+    {snippet && (
+      <figure class="snippet">
+        <figcaption class="mono muted">{snippet.path}</figcaption>
+        <pre tabindex="0" aria-label={`Code: ${snippet.path}`}><code>{snippet.content}</code></pre>
+      </figure>
+    )}
+    {envRows.length > 0 && (
+      <>
+        <h3>Environment</h3>
+        <dl class="meta-list">
+          {envRows.map(([key, value]) => (<><dt>{key}</dt><dd>{value}</dd></>))}
+        </dl>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Evidence <span class="muted count">({supporting.length})</span></h2>
+    <ul class="evidence">
+      {supporting.map((item) => (
+        <li class="card">
+          <p class="eyebrow">{evidenceTypeLabel[item.type] ?? item.type}</p>
+          <p>{item.description}</p>
+          {isImage(item.path) && (
+            <a href={`/${item.path}`} class="shot">
+              <img src={`/${item.path}`} alt={`Screenshot: ${item.description}`} loading="lazy" decoding="async" />
+            </a>
+          )}
+          {item.path && !isImage(item.path) && (
+            <p class="mono small"><a href={`${repoUrl}/blob/main/${item.path}`}>{item.path}</a></p>
+          )}
+          {item.url && <p class="small"><a href={item.url}>{item.url}</a></p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {counter.length > 0 && (
+    <section aria-labelledby="counter">
+      <h2 id="counter">Counterevidence</h2>
+      <div class="stack">
+        {counter.map((item) => (
+          <div class="callout">
+            <p>{item.description}</p>
+            {isImage(item.path) && <p class="small"><a href={`/${item.path}`}>View screenshot</a></p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {finding.notes && (
+    <section aria-labelledby="notes">
+      <h2 id="notes">Notes and open questions</h2>
+      <p>{finding.notes}</p>
+      {relatedIds.length > 0 && (
+        <p>Related: {relatedIds.map((id, i) => (<>{i > 0 && ", "}<a href={`/findings/${id}/`}>{id}</a></>))}</p>
+      )}
+    </section>
+  )}
+
+  {citedBy.length > 0 && (
+    <section aria-labelledby="criteria">
+      <h2 id="criteria">Used as evidence for</h2>
+      <ul>
+        {citedBy.map(({ profile, assessment }) => (
+          <li>
+            <a href={`/platforms/${profile.slug}/#criterion-${assessment.criterion}`}>
+              {profile.platform}: {criterionByKey.get(assessment.criterion)?.name ?? assessment.criterion}
+            </a>
+            {" "}<Badge kind="rating" value={assessment.rating} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="contribute" class="contribute">
+    <h2 id="contribute">Can you reproduce this, or do you see it differently?</h2>
+    <p class="muted">Counterevidence is as valuable as confirmation. Submissions go through a public GitHub issue and are reviewed before they change a finding.</p>
+    <p class="actions">
+      <a class="button" href={issueUrl("counterevidence.yml", { title: `[Evidence]: ${finding.id}`, finding_id: finding.id })}>Add evidence or counterevidence</a>
+      <a class="button" href={`${repoUrl}/blob/main/${finding.sourcePath}`}>View raw JSON</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .crumbs { font-size: .8rem; color: var(--dwp-muted); margin-bottom: var(--space-6); }
+  .crumbs a { color: var(--dwp-muted); }
+  .finding-head h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); max-width: 50rem; }
+  .badges { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-6); }
+  .obs-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .obs-grid h3 { margin-top: 0; }
+  .obs-grid p { margin: 0; }
+  .actual { border-color: color-mix(in srgb, var(--dwp-bad) 45%, var(--dwp-line)); }
+  .steps { padding-left: 1.25rem; }
+  .steps li + li { margin-top: var(--space-2); }
+  .snippet { margin: var(--space-6) 0 0; }
+  .snippet figcaption { font-size: .8rem; margin-bottom: var(--space-2); }
+  .evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+  .evidence p:last-child { margin-bottom: 0; }
+  .shot { display: block; margin-top: var(--space-3); border: 1px solid var(--dwp-line); border-radius: var(--radius-md); overflow: hidden; max-height: 28rem; }
+  .shot img { width: 100%; object-fit: cover; object-position: top; }
+  .small { font-size: .85rem; word-break: break-all; }
+  .count { font-weight: 400; font-size: .9em; }
+  .contribute { border-top: 1px solid var(--dwp-line); margin-top: var(--space-12); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

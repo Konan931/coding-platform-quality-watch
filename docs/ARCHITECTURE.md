@@ -53,6 +53,26 @@ The static frontend consumes normalized data and presents filters, evidence, and
 
 Platform-specific collection logic must not leak into the core report model. Future platform adapters should emit normalized observations rather than define their own report structures.
 
-## Deployment boundary
+## Site (v0.5)
 
-The web frontend is intentionally static in the foundation phase. Submission workflows, authentication, persistent storage, and write APIs remain separate future concerns.
+The public site is a static [Astro](https://astro.build) build in `site/`:
+
+- `site/src/lib/data.ts` reads `reports/`, `platforms/`, `data/criteria.json` and `data/platforms.json` at build time. The repository files stay the single source of truth.
+- Pages: findings (list and detail with evidence), platform profiles, persona views, a criterion-by-platform comparison without aggregate score, criteria, about.
+- `scripts/prepare-site.mjs` copies `evidence/`, `snippets/` and `playground/` into `site/public/` (generated, not committed).
+- Machine-readable feeds: `/data/reports.json`, `/data/platforms.json`, `/data/criteria.json`.
+- Client-side JavaScript is limited to progressive enhancement: filters, persona ordering, theme toggle.
+
+### Styling
+
+DWP design tokens (`site/src/styles/tokens.css`) follow the DWP tokens v0.1 proposal: Ground, Surface, Line, Text, Muted, Signal A/B, OK, with dark and light palettes. Quality Watch belongs to the DWP Core chapter (Signal A accent). Status colors are always paired with a symbol and text. Fonts (Inter, JetBrains Mono) are self-hosted; code is shown without ligatures.
+
+### Quality gates
+
+`npm run test:site` serves `dist/`, checks internal links, and runs axe (WCAG 2.2 A/AA) on every page in dark and light themes. CI runs it on every push.
+
+## Backend boundary: GitHub
+
+There is no own backend, database, or account system. GitHub provides submission (issue forms), identity, moderation (triage labels), review (pull requests), and history. Accepted submissions become JSON in the repository and reach the site with the next build. See `CONTRIBUTING.md`.
+
+An own backend (for example serverless functions plus a database for submissions without a GitHub account) is deferred until submission volume justifies the added privacy, spam, and moderation obligations.

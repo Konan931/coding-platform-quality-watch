@@ -30,3 +30,7 @@ pnpm-debug.log*
 # Local archives
 zips/
 *.zip
+
+# Generated site assets
+site/public/
+site/.astro/

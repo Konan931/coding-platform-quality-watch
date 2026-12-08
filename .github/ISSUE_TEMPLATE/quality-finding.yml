@@ -1,7 +1,7 @@
 name: Quality finding
 description: Report a reproducible issue or a strong quality pattern.
 title: "[Finding]: "
-labels: []
+labels: ["finding", "needs-triage"]
 body:
   - type: markdown
     attributes:
@@ -63,3 +63,11 @@ body:
     attributes:
       label: Evidence
       description: Links or descriptions only. Redact secrets, tokens, cookies, and private user information.
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Publication
+      options:
+        - label: I understand this issue is public and may be turned into a report in the repository with credit to my GitHub handle.
+          required: true

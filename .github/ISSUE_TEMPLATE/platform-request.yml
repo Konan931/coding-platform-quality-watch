@@ -1,0 +1,34 @@
+name: Suggest a platform
+description: Propose a coding or security learning platform for research.
+title: "[Platform]: "
+labels: ["platform-request", "needs-triage"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform name
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: Website or store link
+    validations:
+      required: true
+
+  - type: dropdown
+    id: series
+    attributes:
+      label: Focus
+      options:
+        - Coding (core criteria)
+        - Security (core and S-series criteria)
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should we look at it?
+      description: Audience, what makes it interesting, any first observations.

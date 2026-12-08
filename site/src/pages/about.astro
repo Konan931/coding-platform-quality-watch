@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { repoUrl, issueUrl } from "../lib/data";
+---
+<Base title="About" description="Method, contribution workflow and privacy of Coding Platform Quality Watch.">
+  <p class="eyebrow">Method</p>
+  <h1>About Quality Watch</h1>
+  <p class="lede">Coding Platform Quality Watch is an evidence-driven observatory, not a ranking engine. The goal is not outrage. The goal is clarity.</p>
+
+  <section aria-labelledby="method">
+    <h2 id="method">How a finding becomes a rating</h2>
+    <ol class="flow">
+      <li><strong>Observation.</strong> Someone sees something on a platform and records what was expected and what happened.</li>
+      <li><strong>Evidence.</strong> Screenshots, transcribed code, runtime output, sources and counterevidence are attached as separate objects.</li>
+      <li><strong>Reproduction.</strong> The behavior is reproduced, for example by running the shown code in a real runtime or rendering it in a browser.</li>
+      <li><strong>Assessment.</strong> Findings feed a per-criterion rating on the platform profile. High-impact criteria need more evidence or a written rationale.</li>
+      <li><strong>Human review.</strong> Rules, thresholds and ratings are decided by the project owner (human in the loop). Nothing is published as binding without that review.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="contribute">
+    <h2 id="contribute">Contribute</h2>
+    <p>GitHub is the backend. There is no separate account system and no database: every submission is a public issue, every accepted change is a reviewed pull request with full history.</p>
+    <ul class="grid actions">
+      <li class="card"><h3>Report a finding</h3><p class="muted">Something wrong, misleading, or exemplary on a platform.</p><a class="button" href={issueUrl("quality-finding.yml", { title: "[Finding]: " })}>Open form</a></li>
+      <li class="card"><h3>Add evidence</h3><p class="muted">Confirm or contradict an existing finding.</p><a class="button" href={issueUrl("counterevidence.yml", { title: "[Evidence]: " })}>Open form</a></li>
+      <li class="card"><h3>Suggest a platform</h3><p class="muted">A learning platform we should research.</p><a class="button" href={issueUrl("platform-request.yml", { title: "[Platform]: " })}>Open form</a></li>
+    </ul>
+    <p class="muted">Please never include passwords, tokens, cookies, or private data of other learners. Redact screenshots before uploading. See <a href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <ul>
+      <li>This site sets no cookies and uses no analytics or tracking scripts.</li>
+      <li>Fonts (Inter, JetBrains Mono) are served from this site, not from a third-party font service.</li>
+      <li>The only browser storage is your theme choice (light or dark), kept locally in your browser.</li>
+      <li>The hosting provider processes technical request data such as IP addresses in server logs to deliver the site.</li>
+      <li>Contributions via GitHub are subject to GitHub's terms and privacy statement, and are public.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .flow { padding-left: 1.25rem; max-width: 48rem; }
+  .flow li + li { margin-top: var(--space-3); }
+  .actions { list-style: none; padding: 0; }
+  .actions h3 { margin-top: 0; }
+</style>
