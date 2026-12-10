@@ -21,8 +21,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
 
-      - name: Validate reports
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate data (reports, criteria, platforms)
         run: npm test
 
       - name: Build static site
@@ -32,12 +36,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f dist/index.html
-          test -f dist/data/reports.json
-          test -f dist/scripts/main.js
-          test -f dist/styles/main.css
-          test -f dist/playground/index.html
-          test -f dist/playground/app.js
-          test -f dist/playground/styles.css
-          test -f dist/playground/standalone.html
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("dist/data/reports.json","utf8")); if(!Array.isArray(x)) process.exit(1); console.log("reports:", x.length)'
+          for f in index.html findings/index.html platforms/index.html compare/index.html personas/index.html criteria/index.html data/reports.json data/platforms.json data/criteria.json playground/index.html; do
+            test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
+          done
+          node -e 'const x=JSON.parse(require("fs").readFileSync("dist/data/reports.json","utf8")); if(!Array.isArray(x)) process.exit(1); console.log("reports:", x.length)'
+
+      - name: Install Chromium for site checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Check links and accessibility (WCAG 2.2 A/AA)
+        run: npm run test:site

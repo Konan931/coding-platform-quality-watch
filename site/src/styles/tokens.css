@@ -1,0 +1,81 @@
+/*
+ * DWP design tokens, based on "DWP // TOKENS v0.1 — PROPOSAL" (DWP GitHub Profile design concept).
+ * Quality Watch belongs to the DWP Core chapter, so Signal A (cyan) is the primary accent.
+ * Additions marked [QW] extend the proposal for status semantics and are pending HITL approval.
+ */
+
+:root {
+  /* Base palette — dark (default) */
+  --dwp-ground: #0B1020;
+  --dwp-surface: #0E1528;
+  --dwp-surface-raised: #131C33; /* [QW] */
+  --dwp-line: #1F2A44;
+  --dwp-text: #F1F4FA;
+  --dwp-muted: #A7B0C3;
+  --dwp-signal-a: #67E8F9;
+  --dwp-signal-b: #A78BFA;
+  --dwp-ok: #4ADE80;
+  --dwp-warn: #FBBF24; /* [QW] from the DWP Studio chapter accent */
+  --dwp-bad: #F87171;  /* [QW] from the "rules of use" cross mark */
+  --dwp-grid: #141C33;
+
+  /* Chapter accents */
+  --dwp-chapter-core: #67E8F9;
+  --dwp-chapter-secsol: #4ADE80;
+  --dwp-chapter-studio: #FBBF24;
+  --dwp-chapter-music: #C4B5FD;
+
+  /* Typography */
+  --dwp-font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dwp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing and shape */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --content-width: 72rem;
+
+  color-scheme: dark;
+}
+
+/* Light palette: follows the system unless the visitor picks a theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --dwp-ground: #F5F7FB;
+    --dwp-surface: #FFFFFF;
+    --dwp-surface-raised: #EEF2F8;
+    --dwp-line: #D5DCE8;
+    --dwp-text: #0B1020;
+    --dwp-muted: #4A5568;
+    --dwp-signal-a: #0E7490;
+    --dwp-signal-b: #6D28D9;
+    --dwp-ok: #15803D;
+    --dwp-warn: #B45309;
+    --dwp-bad: #B91C1C;
+    --dwp-grid: #E3E8F2;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --dwp-ground: #F5F7FB;
+  --dwp-surface: #FFFFFF;
+  --dwp-surface-raised: #EEF2F8;
+  --dwp-line: #D5DCE8;
+  --dwp-text: #0B1020;
+  --dwp-muted: #4A5568;
+  --dwp-signal-a: #0E7490;
+  --dwp-signal-b: #6D28D9;
+  --dwp-ok: #15803D;
+  --dwp-warn: #B45309;
+  --dwp-bad: #B91C1C;
+  --dwp-grid: #E3E8F2;
+  color-scheme: light;
+}

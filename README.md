@@ -61,13 +61,14 @@ See `platforms/README.md` and `data/platforms.json`.
 npm test
 ```
 
-Run the static observatory:
+Run the site locally (Astro):
 
 ```sh
-npm run serve
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8080>.
+Then open <http://localhost:4321>. `npm run build` writes the static site to `dist/`, `npm run test:site` checks links and accessibility. Contributions go through GitHub issue forms, see `CONTRIBUTING.md`.
 
 ## Repository map
 
@@ -79,12 +80,12 @@ reports/     Machine-readable findings and examples
 schemas/     Data contracts
 snippets/    Reproduction code
 scripts/     Validation and maintenance tooling
-web/         Static observatory frontend
+site/        Astro static site (pages, components, DWP tokens)
 .github/     CI and contribution workflow
 ```
 
 ## Status
 
-**v0.4 platform profiles — active development**
+**v0.5 Astro site — active development**
 
 Markdown-first. Evidence-first. Engineering-first. Community-friendly.

@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import { criteria, personas, repoUrl } from "../lib/data";
+
+const series = [
+  { key: "core", title: "Core criteria (C-series)" },
+  { key: "security", title: "Security platform criteria (S-series)" }
+];
+---
+<Base title="Criteria" description="The assessment criteria and their relevance per learner persona.">
+  <p class="eyebrow">Stable IDs</p>
+  <h1>Criteria</h1>
+  <p class="lede">Each criterion is rated on its own. IDs and keys are permanent: meaning changes get a new ID, old ones stay resolvable. Full definitions live in <a href={`${repoUrl}/blob/main/docs/CRITERIA.md`}>docs/CRITERIA.md</a>.</p>
+
+  {series.map((s) => (
+    <section aria-labelledby={`s-${s.key}`}>
+      <h2 id={`s-${s.key}`}>{s.title}</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+        <table>
+          <caption class="visually-hidden">{s.title} and relevance per persona</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterion</th>
+              <th scope="col">Tier</th>
+              {personas.map((p) => <th scope="col"><a href={`/personas/${p.key}/`}>{p.name}</a></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {criteria.filter((c) => c.series === s.key).map((c) => (
+              <tr id={c.key}>
+                <th scope="row"><span class="mono muted small">{c.id} · {c.key}</span><br />{c.name}<div class="muted q">{c.question}</div></th>
+                <td class="mono small">{c.impactTier}</td>
+                {personas.map((p) => <td><Badge kind="relevance" value={c.relevance[p.key]} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .small { font-size: .75rem; }
+  .q { font-weight: 400; font-size: .85rem; margin-top: var(--space-1); }
+  tbody th { min-width: 16rem; }
+  thead th a { color: var(--dwp-muted); }
+</style>

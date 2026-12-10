@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { personas, criteria } from "../../lib/data";
+
+const coreCount = (key: string) => criteria.filter((c) => c.relevance[key] === "core").length;
+---
+<Base title="Personas" description="Which criteria matter most for which learner.">
+  <p class="eyebrow">Weighting without scores</p>
+  <h1>Personas</h1>
+  <p class="lede">Learners start from different places. A persona changes which criteria come first for you. It never changes how a platform is rated, and it never adds up to an overall score.</p>
+  <ul class="grid persona-grid">
+    {personas.map((p) => (
+      <li class="card">
+        <p class="eyebrow">{p.id}</p>
+        <h2><a href={`/personas/${p.key}/`}>{p.name}</a></h2>
+        <p class="muted">{p.description}</p>
+        <p class="small">{coreCount(p.key)} core criteria</p>
+      </li>
+    ))}
+  </ul>
+  <p class="callout">The persona set and relevance levels are a proposal pending review by the project owner (human in the loop).</p>
+</Base>
+
+<style>
+  .persona-grid { list-style: none; padding: 0; margin: var(--space-8) 0; }
+  .persona-grid h2 { margin: 0 0 var(--space-2); font-size: 1.25rem; }
+  .persona-grid h2 a { color: var(--dwp-text); }
+  .small { font-size: .85rem; margin: 0; }
+</style>

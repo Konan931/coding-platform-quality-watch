@@ -1,19 +1,30 @@
 {
   "name": "coding-platform-quality-watch",
-  "version": "0.4.0-profiles",
+  "version": "0.5.0-site",
   "private": true,
   "type": "module",
   "description": "Evidence-driven quality observatory for coding learning platforms.",
   "scripts": {
     "validate": "node scripts/validate-reports.mjs",
     "test": "npm run validate && npm run validate:criteria && npm run validate:platforms",
-    "build": "node scripts/build-web.mjs",
-    "serve": "npm run build && python3 -m http.server 8080 -d dist",
+    "build": "npm run prepare:site && astro build --root site",
+    "serve": "npm run build && npm run preview",
     "validate:criteria": "node scripts/validate-criteria.mjs",
-    "validate:platforms": "node scripts/validate-platforms.mjs"
+    "validate:platforms": "node scripts/validate-platforms.mjs",
+    "prepare:site": "node scripts/prepare-site.mjs",
+    "dev": "npm run prepare:site && astro dev --root site",
+    "preview": "astro preview --root site",
+    "test:site": "node scripts/check-site.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.23.4"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^7.4.14",
+    "playwright": "^1.65.2"
+  }
 }

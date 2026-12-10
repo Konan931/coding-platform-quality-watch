@@ -1,0 +1,160 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "../styles/global.css";
+import { repoUrl } from "../lib/data";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Evidence-driven quality observatory for coding-learning platforms." } = Astro.props;
+const fullTitle = title === "Home" ? "Coding Platform Quality Watch" : `${title} · Coding Platform Quality Watch`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/findings/", label: "Findings" },
+  { href: "/platforms/", label: "Platforms" },
+  { href: "/compare/", label: "Compare" },
+  { href: "/personas/", label: "Personas" },
+  { href: "/criteria/", label: "Criteria" },
+  { href: "/about/", label: "About" }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1020'/%3E%3Cpath d='M9 22V10h5a6 6 0 0 1 0 12z' fill='none' stroke='%2367E8F9' stroke-width='2.5'/%3E%3Ccircle cx='22.5' cy='21.5' r='2' fill='%23A78BFA'/%3E%3C/svg%3E" />
+    <script is:inline>
+      // Apply a stored theme before first paint. Storage can be unavailable; fall back to the system theme.
+      try {
+        const theme = localStorage.getItem("qw-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-chapter mono">DWP Core</span>
+          <span class="brand-name">Quality&nbsp;Watch</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" data-theme-toggle>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="theme-label">Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          A community project by <strong>Digital Welfare Productions™ Unlimited</strong>.
+          Evidence over vibes. Reproduction over outrage.
+        </p>
+        <p class="muted">
+          <a href={repoUrl}>Source and data on GitHub</a>{" · "}
+          <a href="/about/#contribute">Contribute</a>{" · "}
+          <a href="/about/#privacy">Privacy</a>{" · "}
+          Data as JSON: <a href="/data/reports.json">reports</a>, <a href="/data/platforms.json">platforms</a>, <a href="/data/criteria.json">criteria</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const root = document.documentElement;
+      const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const current = () => root.dataset.theme ?? (systemDark() ? "dark" : "light");
+      const label = () => {
+        const next = current() === "dark" ? "light" : "dark";
+        button?.setAttribute("aria-label", `Switch to ${next} theme`);
+      };
+      label();
+      button?.addEventListener("click", () => {
+        const next = current() === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("qw-theme", next); } catch {}
+        label();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--dwp-line);
+    background: color-mix(in srgb, var(--dwp-ground) 92%, transparent);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 4rem;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--dwp-text); line-height: 1.1; }
+  .brand-chapter { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dwp-chapter-core); }
+  :root[data-theme="light"] .brand-chapter { color: var(--dwp-signal-a); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .brand-chapter { color: var(--dwp-signal-a); } }
+  .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  nav { flex: 1; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; }
+  nav a {
+    color: var(--dwp-muted);
+    text-decoration: none;
+    font-weight: 500;
+    padding: var(--space-2) 0;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--dwp-text); }
+  nav a[aria-current="page"] { color: var(--dwp-text); border-bottom-color: var(--dwp-signal-a); }
+  .theme-toggle {
+    font: inherit;
+    color: var(--dwp-text);
+    background: var(--dwp-surface);
+    border: 1px solid var(--dwp-line);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    min-height: 44px;
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    cursor: pointer;
+  }
+  .site-footer { border-top: 1px solid var(--dwp-line); padding-block: var(--space-8); font-size: .9rem; }
+  .footer-inner p:last-child { margin-bottom: 0; }
+  main:focus { outline: none; }
+  @media (max-width: 40rem) {
+    .header-inner { padding-block: var(--space-2); gap: var(--space-2) var(--space-4); }
+    nav { order: 3; flex-basis: 100%; }
+    .theme-label { display: none; }
+  }
+</style>

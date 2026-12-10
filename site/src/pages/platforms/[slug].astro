@@ -1,0 +1,158 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import FindingCard from "../../components/FindingCard.astro";
+import {
+  profiles,
+  criteria,
+  assessmentFor,
+  findingsForPlatform,
+  findingById,
+  issueUrl,
+  type Profile
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return profiles.map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+interface Props { profile: Profile; }
+const { profile } = Astro.props;
+
+const isSecurity = profile.assessments.some((a) => criteria.find((c) => c.key === a.criterion)?.series === "security") || profile.slug === "tryhackme";
+const shownCriteria = criteria.filter((c) => c.series === "core" || isSecurity);
+const platformFindings = findingsForPlatform(profile.platform);
+const sourceKindLabel: Record<string, string> = {
+  official: "Official",
+  "vendor-comparison": "Vendor comparison",
+  "store-listing": "Store listing",
+  "third-party": "Third party"
+};
+---
+<Base title={profile.platform} description={profile.focus}>
+  <nav aria-label="Breadcrumb" class="crumbs mono">
+    <a href="/platforms/">Platforms</a> <span aria-hidden="true">/</span> <span aria-current="page">{profile.platform}</span>
+  </nav>
+
+  <p class="eyebrow">{profile.operator}</p>
+  <h1>{profile.platform}</h1>
+  <p class="lede">{profile.focus}</p>
+  <dl class="meta-list">
+    <dt>Website</dt><dd><a href={profile.website}>{profile.website}</a></dd>
+    <dt>Access</dt><dd>{profile.snapshot.access.join(", ")}</dd>
+    {profile.snapshot.apps && (<><dt>Apps</dt><dd>{profile.snapshot.apps.join(", ")}</dd></>)}
+    <dt>Snapshot</dt><dd>{profile.snapshot.capturedAt}</dd>
+    <dt>Last reviewed</dt><dd>{profile.lastReviewed}</dd>
+  </dl>
+
+  <section aria-labelledby="assessments">
+    <h2 id="assessments">Assessment by criterion</h2>
+    <p class="muted">No aggregate score. Ratings without findings or dated sources stay at "insufficient evidence".</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+      <table>
+        <caption class="visually-hidden">{profile.platform}: rating per criterion</caption>
+        <thead>
+          <tr><th scope="col">Criterion</th><th scope="col">Rating</th><th scope="col">Summary and evidence</th></tr>
+        </thead>
+        <tbody>
+          {shownCriteria.map((criterion) => {
+            const a = assessmentFor(profile, criterion.key);
+            return (
+              <tr id={`criterion-${criterion.key}`}>
+                <th scope="row">
+                  <span class="mono muted small">{criterion.id}</span><br />{criterion.name}
+                  {criterion.impactTier === "high" && <span class="tier mono">high impact</span>}
+                </th>
+                <td>
+                  <Badge kind="rating" value={a?.rating ?? "insufficient-evidence"} />
+                  {a && a.rating !== "insufficient-evidence" && <div class="small muted conf">{a.confidence}</div>}
+                </td>
+                <td>
+                  {a ? (
+                    <>
+                      <p>{a.summary}</p>
+                      {a.strengths && a.strengths.length > 0 && <p class="small"><strong>Strengths:</strong> {a.strengths.join(" ")}</p>}
+                      {a.weaknesses && a.weaknesses.length > 0 && <p class="small"><strong>Weaknesses:</strong> {a.weaknesses.join(" ")}</p>}
+                      {a.evidenceRationale && <p class="small muted"><strong>Rationale:</strong> {a.evidenceRationale}</p>}
+                      {a.evidence.length > 0 && (
+                        <p class="small evidence-links">
+                          {a.evidence.map((e) => findingById.has(e)
+                            ? <a href={`/findings/${e}/`} class="mono">{e}</a>
+                            : <a href={e}>source</a>)}
+                        </p>
+                      )}
+                    </>
+                  ) : <span class="muted small">Not yet assessed.</span>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="snapshot">
+    <h2 id="snapshot">Research snapshot · {profile.snapshot.capturedAt}</h2>
+    <h3>Plans</h3>
+    <ul class="grid plans">
+      {profile.snapshot.plans.map((plan) => (
+        <li class="card"><strong>{plan.name}</strong><p class="muted">{plan.summary}</p></li>
+      ))}
+    </ul>
+    <h3>Pricing</h3>
+    <p>{profile.snapshot.pricing}</p>
+    <h3>Facts</h3>
+    <ul class="facts">
+      {profile.snapshot.facts.map((fact) => {
+        const source = profile.snapshot.sources.find((s) => s.url === fact.source);
+        return (
+          <li>{fact.text} <a href={fact.source} class="small">[{source ? sourceKindLabel[source.kind] : "source"}]</a></li>
+        );
+      })}
+    </ul>
+    <h3>Open questions</h3>
+    <ul>{profile.snapshot.openQuestions.map((q) => <li>{q}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="findings-title">
+    <h2 id="findings-title">Findings <span class="muted">({platformFindings.length})</span></h2>
+    {platformFindings.length > 0 ? (
+      <ul class="list">{platformFindings.map((finding) => <FindingCard finding={finding} />)}</ul>
+    ) : (
+      <p class="muted">No findings yet.</p>
+    )}
+    <p><a class="button" href={issueUrl("quality-finding.yml", { title: `[Finding]: ${profile.platform}: `, platform: profile.platform })}>Report a finding for {profile.platform}</a></p>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+      <table>
+        <caption class="visually-hidden">Sources used in the {profile.platform} snapshot</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">Accessed</th></tr></thead>
+        <tbody>
+          {profile.snapshot.sources.map((s) => (
+            <tr><td><a href={s.url}>{s.title}</a><div class="small muted">{s.publisher}</div></td><td>{sourceKindLabel[s.kind]}</td><td class="mono small">{s.accessed}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { font-size: .8rem; color: var(--dwp-muted); margin-bottom: var(--space-6); }
+  .crumbs a { color: var(--dwp-muted); }
+  .small { font-size: .85rem; }
+  td p { margin-bottom: var(--space-2); }
+  td p:last-child { margin-bottom: 0; }
+  th[scope="row"] { min-width: 11rem; }
+  .tier { display: inline-block; margin-top: var(--space-1); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dwp-warn); }
+  .conf { margin-top: var(--space-1); }
+  .evidence-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  .plans { list-style: none; padding: 0; }
+  .plans p { margin: var(--space-2) 0 0; font-size: .95rem; }
+  .facts li + li { margin-top: var(--space-2); }
+  .list { padding: 0; margin: 0 0 var(--space-6); display: grid; gap: var(--space-3); }
+</style>

@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import { profiles, registry, findingsForPlatform, issueUrl } from "../../lib/data";
+
+const candidates = registry.filter((r) => r.status === "candidate");
+const rated = (slug: string) => profiles.find((p) => p.slug === slug)!.assessments.filter((a) => !["insufficient-evidence", "not-applicable"].includes(a.rating)).length;
+---
+<Base title="Platforms" description="Research snapshots and per-criterion assessments of coding-learning platforms.">
+  <p class="eyebrow">Research snapshots</p>
+  <h1>Platforms</h1>
+  <p class="lede">Each profile holds dated facts with sources and a per-criterion assessment. Most criteria start as "insufficient evidence" until findings support a rating.</p>
+
+  <ul class="grid platform-grid">
+    {profiles.map((profile) => (
+      <li class="card">
+        <p class="eyebrow">{profile.operator}</p>
+        <h2><a href={`/platforms/${profile.slug}/`}>{profile.platform}</a></h2>
+        <p class="muted">{profile.focus}</p>
+        <dl class="facts">
+          <div><dt>Access</dt><dd>{profile.snapshot.access.join(", ")}</dd></div>
+          <div><dt>Findings</dt><dd>{findingsForPlatform(profile.platform).length}</dd></div>
+          <div><dt>Rated criteria</dt><dd>{rated(profile.slug)}</dd></div>
+          <div><dt>Snapshot</dt><dd>{profile.snapshot.capturedAt}</dd></div>
+        </dl>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Queued for research</h2>
+  <ul class="candidates">
+    {candidates.map((c) => (
+      <li><a href={c.website}>{c.name}</a> <span class="muted">· {c.series.join(", ")}</span></li>
+    ))}
+  </ul>
+  <p><a class="button" href={issueUrl("platform-request.yml", { title: "[Platform]: " })}>Suggest a platform</a></p>
+</Base>
+
+<style>
+  .platform-grid { list-style: none; padding: 0; margin: var(--space-8) 0 0; }
+  .platform-grid h2 { margin: 0 0 var(--space-2); font-size: 1.35rem; }
+  .platform-grid h2 a { color: var(--dwp-text); }
+  .platform-grid .muted { font-size: .95rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: var(--space-4) 0 0; }
+  .facts dt { font-family: var(--dwp-font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dwp-muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .candidates { columns: 2 14rem; }
+</style>

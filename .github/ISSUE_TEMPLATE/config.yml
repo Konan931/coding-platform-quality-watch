@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Assessment criteria
+    url: https://github.com/Konan931/coding-platform-quality-watch/blob/main/docs/CRITERIA.md
+    about: Read how platforms are assessed before reporting.
+  - name: Evidence model
+    url: https://github.com/Konan931/coding-platform-quality-watch/blob/main/docs/EVIDENCE_MODEL.md
+    about: How observations, evidence and confidence are separated.

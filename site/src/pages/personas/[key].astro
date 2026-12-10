@@ -1,0 +1,73 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import { personas, criteria, profiles, assessmentFor, relevanceOrder, type Persona } from "../../lib/data";
+
+export function getStaticPaths() {
+  return personas.map((persona) => ({ params: { key: persona.key }, props: { persona } }));
+}
+
+interface Props { persona: Persona; }
+const { persona } = Astro.props;
+
+const groups = relevanceOrder
+  .filter((level) => level !== "n/a")
+  .map((level) => ({ level, items: criteria.filter((c) => c.relevance[persona.key] === level) }))
+  .filter((g) => g.items.length > 0);
+const core = groups.find((g) => g.level === "core")?.items ?? [];
+const groupTitle: Record<string, string> = { core: "Core for you", important: "Important", secondary: "Secondary" };
+---
+<Base title={persona.name} description={`Criteria that matter most for: ${persona.name}`}>
+  <nav aria-label="Breadcrumb" class="crumbs mono">
+    <a href="/personas/">Personas</a> <span aria-hidden="true">/</span> <span aria-current="page">{persona.name}</span>
+  </nav>
+  <p class="eyebrow">{persona.id}</p>
+  <h1>{persona.name}</h1>
+  <p class="lede">{persona.description}</p>
+
+  {groups.map((group) => (
+    <section aria-labelledby={`g-${group.level}`}>
+      <h2 id={`g-${group.level}`}><Badge kind="relevance" value={group.level} /> {groupTitle[group.level]}</h2>
+      <ul class="crit">
+        {group.items.map((c) => (
+          <li><strong>{c.name}</strong> <span class="mono muted small">{c.id}</span><br /><span class="muted">{c.question}</span></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section aria-labelledby="matrix">
+    <h2 id="matrix">Your core criteria across platforms</h2>
+    <p class="muted">Ratings are shown side by side, not summed. "Insufficient evidence" means we do not know yet.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+      <table>
+        <caption class="visually-hidden">Core criteria for {persona.name} by platform</caption>
+        <thead>
+          <tr><th scope="col">Platform</th>{core.map((c) => <th scope="col">{c.name}</th>)}</tr>
+        </thead>
+        <tbody>
+          {profiles.map((p) => (
+            <tr>
+              <th scope="row"><a href={`/platforms/${p.slug}/`}>{p.platform}</a></th>
+              {core.map((c) => {
+                const a = assessmentFor(p, c.key);
+                const applicable = c.series === "core" || p.slug === "tryhackme";
+                return <td><Badge kind="rating" value={applicable ? (a?.rating ?? "insufficient-evidence") : "not-applicable"} compact /></td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><a href={`/compare/?persona=${persona.key}`}>Open the full comparison for this persona →</a></p>
+  </section>
+</Base>
+
+<style>
+  .crumbs { font-size: .8rem; color: var(--dwp-muted); margin-bottom: var(--space-6); }
+  .crumbs a { color: var(--dwp-muted); }
+  h2 { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+  .crit { padding-left: 1.25rem; }
+  .crit li + li { margin-top: var(--space-3); }
+  .small { font-size: .8rem; }
+</style>

@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import { profiles, criteria, personas, assessmentFor } from "../lib/data";
+
+const relevanceRank: Record<string, number> = { core: 0, important: 1, secondary: 2, "n/a": 3 };
+---
+<Base title="Compare" description="Compare coding-learning platforms criterion by criterion, without an aggregate score.">
+  <p class="eyebrow">Side by side, never summed</p>
+  <h1>Compare platforms</h1>
+  <p class="lede">Rows are criteria, columns are platforms. Pick a persona to bring the criteria that matter to you to the top. There is deliberately no total.</p>
+
+  <form class="filters" aria-label="Comparison options" data-compare-form>
+    <div>
+      <label for="persona">Persona</label>
+      <select id="persona" name="persona">
+        <option value="">All criteria, catalog order</option>
+        {personas.map((p) => <option value={p.key}>{p.name}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="rated">Show</label>
+      <select id="rated" name="rated">
+        <option value="all">All criteria</option>
+        <option value="rated">Only criteria with at least one rating</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+    <table data-compare>
+      <caption class="visually-hidden">Rating per criterion and platform</caption>
+      <thead>
+        <tr>
+          <th scope="col">Criterion</th>
+          <th scope="col" class="rel-col">Relevance</th>
+          {profiles.map((p) => <th scope="col"><a href={`/platforms/${p.slug}/`}>{p.platform}</a></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {criteria.map((c, index) => {
+          const cells = profiles.map((p) => {
+            const applicable = c.series === "core" || p.slug === "tryhackme";
+            return applicable ? (assessmentFor(p, c.key)?.rating ?? "insufficient-evidence") : "not-applicable";
+          });
+          const hasRating = cells.some((r) => !["insufficient-evidence", "not-applicable"].includes(r));
+          const ranks = Object.fromEntries(personas.map((p) => [`data-rank-${p.key}`, relevanceRank[c.relevance[p.key]]]));
+          const rels = Object.fromEntries(personas.map((p) => [`data-rel-${p.key}`, c.relevance[p.key]]));
+          return (
+            <tr data-row data-index={index} data-rated={hasRating ? "yes" : "no"} {...ranks} {...rels}>
+              <th scope="row"><span class="mono muted small">{c.id}</span> {c.name}</th>
+              <td class="rel-col" data-rel-cell>—</td>
+              {cells.map((rating, i) => (
+                <td>
+                  {["insufficient-evidence", "not-applicable"].includes(rating)
+                    ? <Badge kind="rating" value={rating} compact />
+                    : <a href={`/platforms/${profiles[i].slug}/#criterion-${c.key}`} class="cell-link"><Badge kind="rating" value={rating} compact /></a>}
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Legend: ▲ strong · ■ adequate · ▼ weak · ○ insufficient evidence · – not applicable. Security criteria (S-series) apply to security platforms only.</p>
+</Base>
+
+<script>
+  // Progressive enhancement: reorder rows by persona relevance and optionally hide unrated rows.
+  const form = document.querySelector<HTMLFormElement>("[data-compare-form]");
+  const tbody = document.querySelector<HTMLTableSectionElement>("[data-compare] tbody");
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>("[data-row]")];
+  const labels: Record<string, string> = { core: "★ Core", important: "☆ Important", secondary: "· Secondary", "n/a": "– Not relevant" };
+
+  function apply() {
+    if (!form || !tbody) return;
+    const persona = (form.elements.namedItem("persona") as HTMLSelectElement).value;
+    const ratedOnly = (form.elements.namedItem("rated") as HTMLSelectElement).value === "rated";
+    document.querySelectorAll<HTMLElement>(".rel-col").forEach((el) => (el.hidden = !persona));
+    const sorted = [...rows].sort((a, b) => {
+      if (!persona) return Number(a.dataset.index) - Number(b.dataset.index);
+      const diff = Number(a.dataset[`rank${toKey(persona)}`]) - Number(b.dataset[`rank${toKey(persona)}`]);
+      return diff || Number(a.dataset.index) - Number(b.dataset.index);
+    });
+    for (const row of sorted) {
+      const rel = persona ? row.dataset[`rel${toKey(persona)}`] ?? "" : "";
+      const cell = row.querySelector<HTMLElement>("[data-rel-cell]");
+      if (cell) cell.textContent = labels[rel] ?? "—";
+      row.hidden = (ratedOnly && row.dataset.rated !== "yes") || (persona !== "" && rel === "n/a");
+      tbody.append(row);
+    }
+    const url = new URL(window.location.href);
+    if (persona) url.searchParams.set("persona", persona); else url.searchParams.delete("persona");
+    history.replaceState(null, "", url);
+  }
+
+  // data-rank-first-timer -> dataset.rankFirstTimer
+  function toKey(persona: string) {
+    return persona.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  }
+
+  const initial = new URLSearchParams(window.location.search).get("persona");
+  if (initial && form) (form.elements.namedItem("persona") as HTMLSelectElement).value = initial;
+  form?.addEventListener("input", apply);
+  apply();
+</script>
+
+<style>
+  .small { font-size: .8rem; }
+  thead th a { color: var(--dwp-text); }
+  tbody th { min-width: 13rem; font-weight: 600; }
+  td { white-space: nowrap; }
+  .cell-link { text-decoration: none; }
+  .rel-col { color: var(--dwp-muted); font-family: var(--dwp-font-mono); font-size: .8rem; }
+</style>
