@@ -43,7 +43,8 @@
     "openQuestions": [
       "How do keys/hearts limit free learners (C13 engagement)?",
       "Which price does a new user actually see per storefront (C09)?",
-      "How close are in-app runtimes to a local setup (C06)?"
+      "How close are in-app runtimes to a local setup (C06)?",
+      "Is the stray '}' part of the checked code, i.e. does the autograder accept invalid programs (C02)?"
     ],
     "sources": [
       {
@@ -111,6 +112,68 @@
       "weaknesses": [],
       "evidence": [
         "https://docs.mimo.org/plans-overview"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "accuracy",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "Invalid code shown in HTML and JavaScript exercises over about 11 weeks (stray closing brace), plus imprecise statements on flex-grow and React children. Rating pending HITL decision.",
+      "strengths": [],
+      "weaknesses": [
+        "Stray '}' in 4 exercises across HTML and JavaScript (2026-09-20 to 2026-12-06).",
+        "flex-grow explanation ignores sibling items.",
+        "'reines HTML' as React children."
+      ],
+      "evidence": [
+        "MIMO-JS-0001",
+        "MIMO-HTML-0001",
+        "MIMO-CSS-0001",
+        "MIMO-REACT-0001"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "pedagogy",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "Ambiguous multiple-choice question and imprecise explanation of block scope errors.",
+      "strengths": [],
+      "weaknesses": [
+        "Distractors partly true (ES6 question).",
+        "ReferenceError described as 'nicht mehr verfügbar'.",
+        "Non-equivalent loops used to compare readability.",
+        "Instruction attributes same-line layout to added inline code.",
+        "Overgeneralized quoting rule.",
+        "Many binary questions (50% guess rate)."
+      ],
+      "evidence": [
+        "MIMO-JS-0002",
+        "MIMO-JS-0004",
+        "MIMO-JS-0005",
+        "MIMO-HTML-0002",
+        "MIMO-JS-0006",
+        "MIMO-PED-0001"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "localization",
+      "rating": "insufficient-evidence",
+      "confidence": "reproduced",
+      "summary": "German instructions use ambiguous terms ('Klammern') and literal translations.",
+      "strengths": [],
+      "weaknesses": [
+        "Generic 'Klammern' next to code that contains both () and {}.",
+        "English question on an otherwise German screen."
+      ],
+      "evidence": [
+        "MIMO-JS-0003",
+        "MIMO-L10N-0001"
       ],
       "lastReviewed": "2026-12-08",
       "staleness": "current"

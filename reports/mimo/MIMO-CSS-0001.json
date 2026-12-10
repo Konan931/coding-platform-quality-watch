@@ -1,0 +1,52 @@
+{
+  "id": "MIMO-CSS-0001",
+  "platform": "Mimo",
+  "category": "content",
+  "language": "CSS",
+  "title": "flex-grow: 1 explained as 'grows as much as there is free space', ignoring sibling items",
+  "observation": {
+    "expected": "flex-grow: 1 is explained as a growth factor: free space is shared between all growing items in proportion to their flex-grow values.",
+    "actual": "The accepted answer says the item 'kann so stark wachsen, wie es leeren Raum im Container gibt'. That is only true when no sibling also grows. With two items of flex-grow: 1 each item receives half the free space. The question offers only two options, the other being clearly wrong ('verdoppelt seine Größe')."
+  },
+  "environment": {
+    "capturedAt": "2026-10-21T23:50:23+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the CSS flexbox lesson in the Mimo iOS app (German locale).",
+      "Answer 'Was passiert, wenn wir flex-grow auf 1 setzen?'.",
+      "Render a 600px flex container with two 100px-basis items, first with only one item growing, then with both growing."
+    ],
+    "snippet": "snippets/mimo/render_checks.py"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Two-option question; the 'all free space' answer is marked correct.",
+      "path": "evidence/mimo/2026-10-21_2350_flex-grow-question.png",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Headless Google Chrome via Playwright (snippets/mimo/render_checks.py): one growing item -> 500px and 100px; both growing -> 300px and 300px.",
+      "path": null,
+      "url": null
+    },
+    {
+      "type": "source-reference",
+      "description": "CSS Flexible Box Layout Module Level 1, flex-grow: distributes positive free space in proportion to the flex grow factors.",
+      "path": null,
+      "url": "https://www.w3.org/TR/css-flexbox-1/#flex-grow-property"
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-10-21",
+  "lastVerified": "2026-10-21",
+  "notes": "Simplification that becomes wrong as soon as a second item grows. Also counted in MIMO-PED-0001 (two-option questions)."
+}

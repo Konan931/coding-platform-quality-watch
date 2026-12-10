@@ -1,0 +1,71 @@
+{
+  "id": "MIMO-JS-0001",
+  "platform": "Mimo",
+  "category": "content",
+  "language": "JavaScript",
+  "title": "Recurring stray closing brace '}' after the last statement in JavaScript exercise code",
+  "observation": {
+    "expected": "Exercise code shown to learners is syntactically valid JavaScript, so that copying it into a real runtime produces the taught result.",
+    "actual": "In three different exercises (German locale) the final line ends with an extra '}' that has no matching opening brace, e.g. 'console.log(getMaxHealth());}'. The exercises were still accepted as correct ('Tolle Arbeit!', 'Exakt!'). In Node.js the same code fails with \"SyntaxError: Unexpected token '}'\"; without the extra brace it prints the expected value."
+  },
+  "environment": {
+    "capturedAt": "2026-12-06T23:52:23+01:00",
+    "runtime": "Mimo iOS app (in-app JavaScript editor)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the JavaScript arrow function or object method lessons in the Mimo iOS app (German locale).",
+      "Complete a fill-in exercise and look at the last line of script.js.",
+      "Copy the displayed code into a .js file and run it with Node.js.",
+      "Remove the trailing '}' and run it again."
+    ],
+    "snippet": "snippets/mimo/arrow-200.js"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Arrow function returning 200; last line 'console.log(getMaxHealth());}'; accepted as correct; feedback flag submitted.",
+      "path": "evidence/mimo/2026-12-06_2352_arrow-function-trailing-brace.png",
+      "url": null
+    },
+    {
+      "type": "screenshot",
+      "description": "Single-parameter arrow function addBonus; last line 'console.log(addBonus(500));}'; accepted as correct.",
+      "path": "evidence/mimo/2026-12-06_2334_add-bonus-trailing-brace.png",
+      "url": null
+    },
+    {
+      "type": "screenshot",
+      "description": "Object method using 'this'; last line 'player.display();}'; accepted as correct.",
+      "path": "evidence/mimo/2026-11-30_2357_this-method-trailing-brace.png",
+      "url": null
+    },
+    {
+      "type": "reproduction-snippet",
+      "description": "Displayed code transcribed verbatim for all three exercises.",
+      "path": "snippets/mimo/",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Node.js v22.23.5: all three files fail with \"SyntaxError: Unexpected token '}'\" at the trailing brace; with the brace removed they print 200, 600 and the player object.",
+      "path": null,
+      "url": null
+    },
+    {
+      "type": "platform-response",
+      "description": "In-app feedback was submitted for the arrow function exercise on 2026-12-06 (confirmation banner visible in the screenshot); no reply recorded yet.",
+      "path": "evidence/mimo/2026-12-06_2352_arrow-function-trailing-brace.png",
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-11-30",
+  "lastVerified": "2026-12-06",
+  "notes": "Observed in 3 exercises over 7 days. Open questions: is the brace only a rendering artifact of the fill-in template, or part of the checked code (then the autograder accepts invalid programs)? Does it also appear in the English locale and on Android/web? The reporter states the issue has persisted for a long time; earlier dated evidence would strengthen the 'long-lived' claim. Related: MIMO-HTML-0001 shows the same stray brace in an HTML exercise on 2026-09-20, extending the observed span to about 11 weeks."
+}

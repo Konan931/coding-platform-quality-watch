@@ -1,0 +1,46 @@
+{
+  "id": "MIMO-JS-0004",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": "JavaScript",
+  "title": "Block scope lesson says a variable is 'nicht mehr verfügbar' instead of naming the ReferenceError",
+  "observation": {
+    "expected": "The lesson states precisely what happens when a block-scoped variable is used outside its block: accessing it throws 'ReferenceError: frame is not defined'.",
+    "actual": "The text says 'Nachdem die Schleife beendet ist, ist frame nicht mehr verfügbar' and the exercise with 'console.log(frame);' after the loop is accepted as correct. The vague term 'verfügbar' does not tell learners that the program crashes at that line; in Node.js the loop runs three times and then throws ReferenceError."
+  },
+  "environment": {
+    "capturedAt": "2026-12-04T01:21:05+01:00",
+    "runtime": "Mimo iOS app (in-app JavaScript editor)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the JavaScript block scope lesson in the Mimo iOS app (German locale).",
+      "Complete the exercise with 'console.log(frame);' after the for loop.",
+      "Run the displayed code in Node.js."
+    ],
+    "snippet": "snippets/mimo/block-scope.js"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Block scope explanation with 'nicht mehr verfügbar'; exercise accepted.",
+      "path": "evidence/mimo/2026-12-04_0121_block-scope-availability.png",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Node.js v22.23.5: prints 'Game loop tick' three times, then 'ReferenceError: frame is not defined'.",
+      "path": null,
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-12-04",
+  "lastVerified": "2026-12-04",
+  "notes": "Not a factual error, but imprecise. Open question: does the lesson show the ReferenceError on a later screen? If yes, downgrade to a wording issue only."
+}

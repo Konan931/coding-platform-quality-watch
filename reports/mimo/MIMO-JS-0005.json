@@ -1,0 +1,46 @@
+{
+  "id": "MIMO-JS-0005",
+  "platform": "Mimo",
+  "category": "pedagogy",
+  "language": "JavaScript",
+  "title": "for vs. while readability question compares two loops that do different things",
+  "observation": {
+    "expected": "A comparison of loop types uses equivalent loops, so learners can focus on the syntax difference.",
+    "actual": "The while loop runs 5 times and prints 'HP: |||||  SCORE: -----'; the for loop runs 4 times and prints 'HP: -----  SCORE: -----'. The question 'Why is the code of a for loop easier to read than the code of a while loop?' presents a matter of style as a fact, with only two answer options."
+  },
+  "environment": {
+    "capturedAt": "2026-10-03T05:28:58+01:00",
+    "runtime": "Mimo iOS app (question shown in English, feedback in German)",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the JavaScript loops lesson in the Mimo iOS app.",
+      "Read the code and the two options.",
+      "Run the transcribed code in Node.js and count the lines per loop."
+    ],
+    "snippet": "snippets/mimo/for-vs-while.js"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Code with 5-iteration while loop and 4-iteration for loop; two options.",
+      "path": "evidence/mimo/2026-10-03_0528_for-vs-while-question.png",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Node.js v22.23.5: 5 lines from the while loop, 4 lines from the for loop, with different text.",
+      "path": null,
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-10-03",
+  "lastVerified": "2026-10-03",
+  "notes": "The accepted answer (iteration logic in one place) is a reasonable point; the example undermines it. See MIMO-L10N-0001 for the mixed-language screen."
+}

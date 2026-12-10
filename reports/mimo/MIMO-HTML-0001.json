@@ -1,0 +1,52 @@
+{
+  "id": "MIMO-HTML-0001",
+  "platform": "Mimo",
+  "category": "content",
+  "language": "HTML",
+  "title": "Stray closing brace '}' after </html> in an HTML exercise (same defect class as MIMO-JS-0001)",
+  "observation": {
+    "expected": "HTML exercise code ends with </html> and renders only the taught elements.",
+    "actual": "The select/option exercise ends with '</html>}' and is accepted as correct ('Exakt!'). Rendered in a browser, the stray brace appears as visible text '}' on the page. The file is also named 'index1.html'."
+  },
+  "environment": {
+    "capturedAt": "2026-09-20T00:03:11+01:00",
+    "runtime": "Mimo iOS app",
+    "browser": null,
+    "os": "iOS",
+    "device": "iPhone",
+    "locale": "de"
+  },
+  "reproduction": {
+    "steps": [
+      "Open the HTML forms lesson with the 'selected' attribute in the Mimo iOS app (German locale).",
+      "Complete the exercise and read the last line of index1.html.",
+      "Open the transcribed file in a browser and inspect the visible page text."
+    ],
+    "snippet": "snippets/mimo/select-trailing-brace.html"
+  },
+  "evidence": [
+    {
+      "type": "screenshot",
+      "description": "Last line '</html>}'; exercise accepted.",
+      "path": "evidence/mimo/2026-09-20_0003_html-select-trailing-brace.png",
+      "url": null
+    },
+    {
+      "type": "reproduction-snippet",
+      "description": "Displayed HTML transcribed verbatim.",
+      "path": "snippets/mimo/select-trailing-brace.html",
+      "url": null
+    },
+    {
+      "type": "runtime-output",
+      "description": "Google Chrome (headless): visible body text ends with '}'; the selected option is 'Bow' as taught.",
+      "path": null,
+      "url": null
+    }
+  ],
+  "confidence": "reproduced",
+  "status": "open",
+  "firstSeen": "2026-09-20",
+  "lastVerified": "2026-09-20",
+  "notes": "Together with MIMO-JS-0001 the stray brace now spans HTML and JavaScript exercises from 2026-09-20 to 2026-12-06 (about 11 weeks), which points to a shared exercise template rather than single lessons."
+}
