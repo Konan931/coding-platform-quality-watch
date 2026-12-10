@@ -1,0 +1,114 @@
+{
+  "platform": "Encode",
+  "website": "https://apps.apple.com/us/app/id1198851756",
+  "operator": "Upskew Pty. Ltd.",
+  "focus": "Bite-sized mobile lessons in Python, JavaScript, HTML/CSS and SQL with mini-courses in R, Swift, Java and the command line.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "iOS",
+      "Android"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "Free with ads."
+      },
+      {
+        "name": "Encode Plus",
+        "summary": "US App Store: $9.99/month or $29.99/year."
+      }
+    ],
+    "pricing": "US App Store lists Encode Plus at $9.99/month and $29.99/year; other storefronts list USD 39.99/year.",
+    "facts": [
+      {
+        "text": "Courses in Python, JavaScript, HTML, CSS and SQL; mini-courses in R, Swift, Java and the command line.",
+        "source": "https://play.google.com/store/apps/details?id=com.upskew.encode"
+      },
+      {
+        "text": "Uses daily streaks and hearts.",
+        "source": "https://apps.apple.com/us/app/knowin-learn-coding/id1198851756"
+      },
+      {
+        "text": "The App Store listing marks the app as containing advertising.",
+        "source": "https://apps.apple.com/us/app/encode-learn-to-code/id1198851756"
+      },
+      {
+        "text": "Lessons on debugging and exceptions were added to the Learn to Code path.",
+        "source": "https://apps.apple.com/us/app/id1198851756"
+      },
+      {
+        "text": "App Store reviews ask for the return of a removed 'type-it-yourself' hands-on mode (anecdotal).",
+        "source": "https://apps.apple.com/us/app/encode-learn-to-code/id1198851756"
+      }
+    ],
+    "openQuestions": [
+      "Was a hands-on typing mode removed, and how does that affect practice (C01, C07)?",
+      "How do hearts limit free learners (C13)?"
+    ],
+    "sources": [
+      {
+        "id": "encode-appstore-us",
+        "url": "https://apps.apple.com/us/app/id1198851756",
+        "title": "Encode: Learn to Code (US App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "encode-appstore-us-2",
+        "url": "https://apps.apple.com/us/app/encode-learn-to-code/id1198851756",
+        "title": "Encode: Learn to Code (US App Store listing, reviews)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "encode-appstore-desc",
+        "url": "https://apps.apple.com/us/app/knowin-learn-coding/id1198851756",
+        "title": "Encode: Learn to Code (US App Store description)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "encode-play",
+        "url": "https://play.google.com/store/apps/details?id=com.upskew.encode",
+        "title": "Encode: Learn to Code (Google Play listing)",
+        "kind": "store-listing",
+        "publisher": "Google Play",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "engagement",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Streaks, hearts and ads present; effect on learning progress not yet observed.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/us/app/knowin-learn-coding/id1198851756",
+        "https://apps.apple.com/us/app/encode-learn-to-code/id1198851756"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "pedagogy",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "User reviews report a removed hands-on typing mode; needs reproduction before any rating.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/us/app/encode-learn-to-code/id1198851756"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

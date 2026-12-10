@@ -47,14 +47,13 @@ The v0.2 foundation separates four layers:
 
 Machine-readable findings live under `reports/` and are validated in CI.
 
-## First platforms
+## Platforms
 
-- Mimo
-- SoloLearn
-- Encode
-- Boot.dev
-- TryHackMe
-- freeCodeCamp
+Profiled (research snapshot 2026-12-08): Mimo, Boot.dev, SoloLearn, freeCodeCamp, TryHackMe, Encode, W3Schools, Enki, Programiz.
+
+Candidates: Codecademy, Scrimba, The Odin Project, Coddy, Hack The Box Academy.
+
+See `platforms/README.md` and `data/platforms.json`.
 
 ## Local validation
 
@@ -74,7 +73,7 @@ Then open <http://localhost:8080>.
 
 ```text
 docs/        Philosophy, methodology, architecture, assessment criteria
-data/        Criteria and persona registry (stable IDs)
+data/        Criteria, persona, and platform registries (stable IDs)
 platforms/   Platform profiles and platform-specific notes
 reports/     Machine-readable findings and examples
 schemas/     Data contracts
@@ -86,6 +85,6 @@ web/         Static observatory frontend
 
 ## Status
 
-**v0.2 foundation — active development**
+**v0.4 platform profiles — active development**
 
 Markdown-first. Evidence-first. Engineering-first. Community-friendly.

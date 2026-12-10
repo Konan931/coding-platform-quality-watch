@@ -1,0 +1,109 @@
+{
+  "platform": "Boot.dev",
+  "website": "https://www.boot.dev",
+  "operator": "Boot.dev",
+  "focus": "Backend-focused, code-first courses and career paths (Python, Go, SQL, DevOps, data) with an AI tutor and gamification.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "Web"
+    ],
+    "plans": [
+      {
+        "name": "Free mode",
+        "summary": "Every lesson is readable; interactive code checking, the AI tutor and certificates need a membership."
+      },
+      {
+        "name": "Membership",
+        "summary": "$59/month or $399/year (USD list price)."
+      }
+    ],
+    "pricing": "$59/month or $399/year; purchasing-power-parity pricing shown automatically outside the US; 30-day money-back guarantee.",
+    "facts": [
+      {
+        "text": "About 50 courses and three career-oriented learning paths.",
+        "source": "https://www.boot.dev/blog/education/bootdev-vs-codecademy"
+      },
+      {
+        "text": "Free accounts can read every lesson; writing code in the checker, the AI tutor and certificates require membership.",
+        "source": "https://www.boot.dev/blog/education/bootdev-vs-codecademy"
+      },
+      {
+        "text": "Non-USD prices are already discounted for the visitor's country; further discounts on request.",
+        "source": "https://www.boot.dev/faq"
+      },
+      {
+        "text": "Independent check (27 Sep 2026) confirms $59/month or $399/year, a 30-day refund and student/regional discounts.",
+        "source": "https://onlinecourseing.com/boot-dev-review/"
+      }
+    ],
+    "openQuestions": [
+      "Autograder behavior on valid alternative solutions (C02).",
+      "How the AI tutor affects independent problem solving (C03)."
+    ],
+    "sources": [
+      {
+        "id": "bootdev-vs-codecademy",
+        "url": "https://www.boot.dev/blog/education/bootdev-vs-codecademy",
+        "title": "Boot.dev vs Codecademy",
+        "kind": "vendor-comparison",
+        "publisher": "Boot.dev",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "bootdev-faq",
+        "url": "https://www.boot.dev/faq",
+        "title": "Boot.dev FAQ",
+        "kind": "official",
+        "publisher": "Boot.dev",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "bootdev-review-onlinecourseing",
+        "url": "https://onlinecourseing.com/boot-dev-review/",
+        "title": "Boot.dev review (checked 27 Sep 2026)",
+        "kind": "third-party",
+        "publisher": "onlinecourseing.com",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "adequate",
+      "confidence": "reproduced",
+      "summary": "Prices, free-mode limits, refund window and regional pricing are published and independently confirmed.",
+      "strengths": [
+        "Public list prices.",
+        "30-day money-back guarantee.",
+        "Automatic regional pricing."
+      ],
+      "weaknesses": [
+        "Annual plan is a large upfront commitment for beginners."
+      ],
+      "evidence": [
+        "https://www.boot.dev/blog/education/bootdev-vs-codecademy",
+        "https://www.boot.dev/faq",
+        "https://onlinecourseing.com/boot-dev-review/"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current",
+      "evidenceRationale": "High-impact criterion: one official source plus one independent dated check agree. Rated adequate, not strong, until checkout and cancellation are observed directly."
+    },
+    {
+      "criterion": "transfer",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Code-first format and Python/Go backend paths suggest strong transfer potential; not yet verified with findings.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://www.boot.dev/blog/education/bootdev-vs-codecademy"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

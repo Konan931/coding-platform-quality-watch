@@ -1,0 +1,119 @@
+{
+  "platform": "Mimo",
+  "website": "https://mimo.org",
+  "operator": "Getmimo GmbH",
+  "focus": "Mobile-first, bite-sized coding lessons (web, Python, SQL, Swift and more) with AI tutor and app publishing on the top tier.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "Free version of the app."
+      },
+      {
+        "name": "Pro",
+        "summary": "All learning content on the app, unlimited keys, no ads, certificate, monthly streak repair, limited web access."
+      },
+      {
+        "name": "Max",
+        "summary": "Everything in Pro plus app and web access, career paths, professional certificates, unlimited AI coding tutor, projects, community, live sessions, published app slots, advanced AI model, custom domains."
+      }
+    ],
+    "pricing": "Official support pages list plan features but no prices. Third-party App Store tracking (US, 2026-04-05) shows several concurrent price points between $9.99 and $89.99.",
+    "facts": [
+      {
+        "text": "Pro limits learning on the web; Max includes the full content on app and web.",
+        "source": "https://support.mimo.org/hc/en-us/articles/14951451385746-What-s-the-difference-between-Mimo-Pro-and-Mimo-Max-subscription"
+      },
+      {
+        "text": "Max adds app publishing, custom domains, AI model selection and purchasable extra credits.",
+        "source": "https://docs.mimo.org/plans-overview"
+      },
+      {
+        "text": "US App Store in-app purchases range from $9.99 to $89.99 across 10 items.",
+        "source": "https://apppricinglab.com/iap/apple/1133960732"
+      }
+    ],
+    "openQuestions": [
+      "How do keys/hearts limit free learners (C13 engagement)?",
+      "Which price does a new user actually see per storefront (C09)?",
+      "How close are in-app runtimes to a local setup (C06)?"
+    ],
+    "sources": [
+      {
+        "id": "mimo-support-plans",
+        "url": "https://support.mimo.org/hc/en-us/articles/14951451385746-What-s-the-difference-between-Mimo-Pro-and-Mimo-Max-subscription",
+        "title": "What's the difference between Mimo Pro and Mimo Max subscription",
+        "kind": "official",
+        "publisher": "Mimo",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "mimo-docs-plans",
+        "url": "https://docs.mimo.org/plans-overview",
+        "title": "Plans Overview",
+        "kind": "official",
+        "publisher": "Mimo",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "mimo-appstore-iap",
+        "url": "https://apppricinglab.com/iap/apple/1133960732",
+        "title": "Mimo in-app purchases (US App Store snapshot 2026-04-05)",
+        "kind": "third-party",
+        "publisher": "App Pricing Lab",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Plan features are documented officially; prices are only visible in-store and vary by offer.",
+      "strengths": [],
+      "weaknesses": [
+        "No public price list on the official plan pages found during research."
+      ],
+      "evidence": [
+        "https://support.mimo.org/hc/en-us/articles/14951451385746-What-s-the-difference-between-Mimo-Pro-and-Mimo-Max-subscription",
+        "https://apppricinglab.com/iap/apple/1133960732"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "engagement",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Plans reference keys/hearts and streak repairs; effect on learning progress not yet observed.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://support.mimo.org/hc/en-us/articles/14951451385746-What-s-the-difference-between-Mimo-Pro-and-Mimo-Max-subscription"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "transfer",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Max includes projects, app publishing and custom domains; quality of real-world transfer not yet assessed.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://docs.mimo.org/plans-overview"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

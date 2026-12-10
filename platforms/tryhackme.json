@@ -1,0 +1,155 @@
+{
+  "platform": "TryHackMe",
+  "website": "https://tryhackme.com",
+  "operator": "TryHackMe",
+  "focus": "Browser-based cybersecurity training with guided rooms, learning paths and lab machines (offensive and defensive).",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "Web"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "650+ free rooms and 1 hour of AttackBox time per day."
+      },
+      {
+        "name": "Premium",
+        "summary": "GBP 9/month billed annually or GBP 14.99 monthly (verified by TryHackMe 8 Oct 2026)."
+      },
+      {
+        "name": "MAX",
+        "summary": "Launched 29 June 2026; holds advanced paths moved out of Premium for new subscribers."
+      }
+    ],
+    "pricing": "Premium GBP 9/month annual or GBP 14.99 monthly; MAX prices on the pricing page (not captured in this snapshot).",
+    "facts": [
+      {
+        "text": "Red Teaming, SOC Level 2, Web Application Red Teaming and Advanced Endpoint Investigation became MAX-only for sign-ups after 29 June 2026.",
+        "source": "https://tryhackme.com/resources/blog/introducing-tryhackme-max"
+      },
+      {
+        "text": "Existing Premium subscribers keep those paths until July 2027, but lose them permanently if they cancel, even when resubscribing.",
+        "source": "https://tryhackme.com/resources/blog/introducing-tryhackme-max"
+      },
+      {
+        "text": "Recent Threats labs released from 29 June 2026 require MAX.",
+        "source": "https://tryhackme.com/resources/blog/introducing-tryhackme-max"
+      },
+      {
+        "text": "Free plan: 650+ free rooms and 1 hour of AttackBox per day.",
+        "source": "https://tryhackme.com/compare/cybrary"
+      },
+      {
+        "text": "The Jr Penetration Tester path was rebuilt for 2026 with 89 rooms across 17 modules.",
+        "source": "https://tryhackme.com/resources/blog/affordable-cybersecurity-training-in-2025-why-tryhackme-is-worth-it"
+      },
+      {
+        "text": "Monthly subscription price increased for existing and new subscribers from 16 June 2025.",
+        "source": "https://tryhackme.com/resources/blog/upcoming-changes-to-tryhackme-monthly-pricing"
+      }
+    ],
+    "openQuestions": [
+      "Lab realism of the rebuilt Jr Penetration Tester path (S01).",
+      "AttackBox and VPN reliability (S02).",
+      "Balance of offensive and defensive content after the MAX split (S04)."
+    ],
+    "sources": [
+      {
+        "id": "thm-max-launch",
+        "url": "https://tryhackme.com/resources/blog/introducing-tryhackme-max",
+        "title": "Introducing TryHackMe MAX (2026-06-29)",
+        "kind": "official",
+        "publisher": "TryHackMe",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "thm-compare-cybrary",
+        "url": "https://tryhackme.com/compare/cybrary",
+        "title": "TryHackMe vs Cybrary (prices last verified 8 Oct 2026)",
+        "kind": "vendor-comparison",
+        "publisher": "TryHackMe",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "thm-jrpt-2026",
+        "url": "https://tryhackme.com/resources/blog/affordable-cybersecurity-training-in-2025-why-tryhackme-is-worth-it",
+        "title": "Affordable cybersecurity training: why TryHackMe is worth it",
+        "kind": "official",
+        "publisher": "TryHackMe",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "thm-monthly-price-2025",
+        "url": "https://tryhackme.com/resources/blog/upcoming-changes-to-tryhackme-monthly-pricing",
+        "title": "Upcoming changes to TryHackMe monthly pricing",
+        "kind": "official",
+        "publisher": "TryHackMe",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "adequate",
+      "confidence": "reproduced",
+      "summary": "Changes were announced in advance with a grace period; however, Premium no longer unlocks all paths and grace access ends permanently on cancellation.",
+      "strengths": [
+        "Changes announced publicly with dates.",
+        "Grace period for existing subscribers.",
+        "Generous free tier."
+      ],
+      "weaknesses": [
+        "Advanced paths moved from Premium to a higher tier.",
+        "Grace access lost permanently after any cancellation."
+      ],
+      "evidence": [
+        "https://tryhackme.com/resources/blog/introducing-tryhackme-max",
+        "https://tryhackme.com/compare/cybrary"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current",
+      "evidenceRationale": "Two official TryHackMe sources agree; no independent observation of checkout yet, so not rated strong or weak."
+    },
+    {
+      "criterion": "currency",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Core beginner path rebuilt for 2026; Recent Threats labs indicate ongoing updates.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://tryhackme.com/resources/blog/affordable-cybersecurity-training-in-2025-why-tryhackme-is-worth-it",
+        "https://tryhackme.com/resources/blog/introducing-tryhackme-max"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "lab-realism",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Not yet assessed; requires hands-on findings.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "blue-red-balance",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Split includes both red and blue team paths moving to MAX; balance per tier still to be mapped.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://tryhackme.com/resources/blog/introducing-tryhackme-max"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

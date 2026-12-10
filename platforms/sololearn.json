@@ -1,0 +1,89 @@
+{
+  "platform": "SoloLearn",
+  "website": "https://www.sololearn.com",
+  "operator": "SoloLearn Inc.",
+  "focus": "Mobile coding courses with community code playground and user-generated content.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "Free app with limited features."
+      },
+      {
+        "name": "PRO",
+        "summary": "Paid subscription; several monthly and annual price points listed in the App Store."
+      }
+    ],
+    "pricing": "US App Store lists PRO Monthly at $6.99 and $12.99 and PRO Annual between $47.99 and $79.99, including a 14-day-trial variant.",
+    "facts": [
+      {
+        "text": "Multiple concurrent PRO price points are listed in the US App Store.",
+        "source": "https://apps.apple.com/app/sololearn-learn-to-code/id1210079064"
+      },
+      {
+        "text": "App languages: English, German, Polish, Portuguese, Russian, Spanish.",
+        "source": "https://apps.apple.com/us/app/sololearn/id1210079064"
+      }
+    ],
+    "openQuestions": [
+      "Which PRO price applies to which user and when (C09)?",
+      "Quality of translated course content (C12).",
+      "Moderation of user-generated content and code (C15)."
+    ],
+    "sources": [
+      {
+        "id": "sololearn-appstore",
+        "url": "https://apps.apple.com/app/sololearn-learn-to-code/id1210079064",
+        "title": "Sololearn: Learn to Code (App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "sololearn-appstore-us",
+        "url": "https://apps.apple.com/us/app/sololearn/id1210079064",
+        "title": "Sololearn (US App Store listing)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Many parallel price points make the actual price hard to predict before purchase.",
+      "strengths": [],
+      "weaknesses": [
+        "Up to six different annual/monthly PRO prices listed for one storefront."
+      ],
+      "evidence": [
+        "https://apps.apple.com/app/sololearn-learn-to-code/id1210079064"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "localization",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Six app languages listed; translation quality not yet checked.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://apps.apple.com/us/app/sololearn/id1210079064"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "platform": "W3Schools",
+  "website": "https://www.w3schools.com",
+  "operator": "W3Schools Network AS",
+  "focus": "Free web reference tutorials, now with the official W3Schools Adventure learning app and the paid W3Schools Plus web subscription.",
+  "lastReviewed": "2026-12-08",
+  "snapshot": {
+    "capturedAt": "2026-12-08",
+    "access": [
+      "Web",
+      "iOS",
+      "Android"
+    ],
+    "plans": [
+      {
+        "name": "Free",
+        "summary": "Web tutorials and core lessons in the Adventure app are free."
+      },
+      {
+        "name": "Adventure app subscription",
+        "summary": "Optional subscription for extra content; billed via App Store or Google Play; price not stated on the support page."
+      },
+      {
+        "name": "W3Schools Plus",
+        "summary": "Web subscription with coding challenges, practice tests, W3Schools Spaces and 50,000 credits per month; USD 120/year (shown as discounted from USD 180)."
+      }
+    ],
+    "pricing": "Adventure app subscription price not published on the official support page; W3Schools Plus USD 120/year.",
+    "facts": [
+      {
+        "text": "W3Schools Adventure runs on iOS, Android and in the browser at app.w3schools.com.",
+        "source": "https://www.w3schools.com/adventure/support.php"
+      },
+      {
+        "text": "Languages at launch: HTML, CSS, JavaScript, Python and Java, with more announced.",
+        "source": "https://www.w3schools.com/adventure/support.php"
+      },
+      {
+        "text": "Features XP, daily streaks and a League; core lessons are free, extra content is an optional subscription.",
+        "source": "https://www.w3schools.com/adventure/support.php"
+      },
+      {
+        "text": "Account deletion is available in the app settings and removes progress, streaks and XP.",
+        "source": "https://www.w3schools.com/adventure/support.php"
+      },
+      {
+        "text": "W3Schools Plus includes coding challenges, practice tests, Spaces and 50,000 monthly credits.",
+        "source": "https://campus.w3schools.com/en-in/products/w3schools-plus-subscription"
+      },
+      {
+        "text": "Several unrelated App Store apps use W3/W3School names (for example 'W3School' by a third-party developer); one review describes such an app as a scrape of W3Schools tutorials.",
+        "source": "https://appshunter.io/ios/app/w3/id987493634"
+      }
+    ],
+    "openQuestions": [
+      "Adventure subscription price per storefront (C09).",
+      "How learners can tell the official app from lookalikes (C14, C11).",
+      "Depth of Adventure lessons versus the web tutorials (C01, C08)."
+    ],
+    "sources": [
+      {
+        "id": "w3s-adventure-support",
+        "url": "https://www.w3schools.com/adventure/support.php",
+        "title": "The W3Schools app (Adventure) - Support",
+        "kind": "official",
+        "publisher": "W3Schools",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "w3s-plus",
+        "url": "https://campus.w3schools.com/products/w3schools-plus-subscription",
+        "title": "W3Schools Plus: 1-Year Subscription",
+        "kind": "official",
+        "publisher": "W3Schools",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "w3s-plus-in",
+        "url": "https://campus.w3schools.com/en-in/products/w3schools-plus-subscription",
+        "title": "W3Schools Plus: what is included",
+        "kind": "official",
+        "publisher": "W3Schools",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "w3s-lookalike-w3school",
+        "url": "https://apps.apple.com/tw/app/w3school/id6759899394",
+        "title": "'W3School' (App Store listing, third-party developer)",
+        "kind": "store-listing",
+        "publisher": "Apple App Store",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "w3s-lookalike-w3",
+        "url": "https://appshunter.io/ios/app/w3/id987493634",
+        "title": "'W3' (third-party App Store app, review describes it as a scrape of w3schools tutorials)",
+        "kind": "third-party",
+        "publisher": "appshunter.io",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "criterion": "pricing",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Plus price is public; the Adventure app subscription price is not stated on the official support page.",
+      "strengths": [],
+      "weaknesses": [
+        "Adventure subscription price only visible in-store."
+      ],
+      "evidence": [
+        "https://www.w3schools.com/adventure/support.php",
+        "https://campus.w3schools.com/products/w3schools-plus-subscription"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "privacy",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "Official account deletion path documented; third-party lookalike apps create a risk of confusion that W3Schools does not control.",
+      "strengths": [
+        "Documented account deletion."
+      ],
+      "weaknesses": [],
+      "evidence": [
+        "https://www.w3schools.com/adventure/support.php",
+        "https://apps.apple.com/tw/app/w3school/id6759899394"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    },
+    {
+      "criterion": "engagement",
+      "rating": "insufficient-evidence",
+      "confidence": "unverified",
+      "summary": "XP, streaks and League mechanics present; effect not yet observed.",
+      "strengths": [],
+      "weaknesses": [],
+      "evidence": [
+        "https://www.w3schools.com/adventure/support.php"
+      ],
+      "lastReviewed": "2026-12-08",
+      "staleness": "current"
+    }
+  ]
+}

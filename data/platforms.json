@@ -1,0 +1,160 @@
+{
+  "version": "0.4.0",
+  "note": "Platform registry. 'profiled' platforms have a research snapshot under platforms/; 'candidate' platforms are queued for research. Slugs are stable identifiers.",
+  "platforms": [
+    {
+      "slug": "mimo",
+      "name": "Mimo",
+      "operator": "Getmimo GmbH",
+      "website": "https://mimo.org",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/mimo.json"
+    },
+    {
+      "slug": "boot-dev",
+      "name": "Boot.dev",
+      "operator": "Boot.dev",
+      "website": "https://www.boot.dev",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/boot-dev.json"
+    },
+    {
+      "slug": "sololearn",
+      "name": "SoloLearn",
+      "operator": "SoloLearn Inc.",
+      "website": "https://www.sololearn.com",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/sololearn.json"
+    },
+    {
+      "slug": "freecodecamp",
+      "name": "freeCodeCamp",
+      "operator": "freeCodeCamp (nonprofit)",
+      "website": "https://www.freecodecamp.org",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/freecodecamp.json"
+    },
+    {
+      "slug": "tryhackme",
+      "name": "TryHackMe",
+      "operator": "TryHackMe",
+      "website": "https://tryhackme.com",
+      "series": [
+        "security"
+      ],
+      "status": "profiled",
+      "profile": "platforms/tryhackme.json"
+    },
+    {
+      "slug": "encode",
+      "name": "Encode",
+      "operator": "Upskew Pty. Ltd.",
+      "website": "https://apps.apple.com/us/app/id1198851756",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/encode.json"
+    },
+    {
+      "slug": "w3schools",
+      "name": "W3Schools",
+      "operator": "W3Schools Network AS",
+      "website": "https://www.w3schools.com",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/w3schools.json"
+    },
+    {
+      "slug": "enki",
+      "name": "Enki",
+      "operator": "ENKI LABS Inc.",
+      "website": "https://www.enki.com",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/enki.json"
+    },
+    {
+      "slug": "programiz",
+      "name": "Programiz",
+      "operator": "Parewa Labs Pvt. Ltd.",
+      "website": "https://www.programiz.com",
+      "series": [
+        "core"
+      ],
+      "status": "profiled",
+      "profile": "platforms/programiz.json"
+    },
+    {
+      "slug": "codecademy",
+      "name": "Codecademy",
+      "operator": "Codecademy",
+      "website": "https://www.codecademy.com",
+      "series": [
+        "core"
+      ],
+      "status": "candidate",
+      "profile": null
+    },
+    {
+      "slug": "scrimba",
+      "name": "Scrimba",
+      "operator": "Scrimba",
+      "website": "https://scrimba.com",
+      "series": [
+        "core"
+      ],
+      "status": "candidate",
+      "profile": null
+    },
+    {
+      "slug": "the-odin-project",
+      "name": "The Odin Project",
+      "operator": "The Odin Project",
+      "website": "https://www.theodinproject.com",
+      "series": [
+        "core"
+      ],
+      "status": "candidate",
+      "profile": null
+    },
+    {
+      "slug": "coddy",
+      "name": "Coddy",
+      "operator": "Coddy",
+      "website": "https://coddy.tech",
+      "series": [
+        "core"
+      ],
+      "status": "candidate",
+      "profile": null
+    },
+    {
+      "slug": "hack-the-box-academy",
+      "name": "Hack The Box Academy",
+      "operator": "Hack The Box",
+      "website": "https://academy.hackthebox.com",
+      "series": [
+        "security"
+      ],
+      "status": "candidate",
+      "profile": null
+    }
+  ]
+}
